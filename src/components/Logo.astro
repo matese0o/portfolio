@@ -1,10 +1,10 @@
 ---
-// The matese logo: hand stitches turn into pixels, then into loose bits.
+// The matese logo: "mates" in hand stitches, "e" in pixels that break into loose bits.
 // Hovering calls the bits home and finishes the last letter.
 import { motifs } from '../data/motifs';
 interface Props { label?: string; intro?: boolean }
 const { label, intro } = Astro.props;
-const SOLID = 19; // stitches up to here (m, a), pixels after (t, e, s, e)
+const SOLID = 40; // Mates is stitched, the final E (for Erina) is pixels
 const LOOSE = ['46,7', '45,8', '46,8'], PINK = ['45,7', '44,8'];
 let stitched = '', solid = '', pink = '';
 motifs.matese.forEach((row, y) => [...row].forEach((c, x) => {
