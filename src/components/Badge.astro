@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { name: string; alt: string; size: number }
+const { name, alt, size } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/badges/*.png', { eager: true });
+---
+<Image src={all[`../assets/badges/${name}.png`].default} alt={alt} width={size} height={size} densities={[1, 2].filter((d) => d * size <= 640)} format="webp" />

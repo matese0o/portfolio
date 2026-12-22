@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stitch from '../../components/Stitch.astro';
+import Shot from '../../components/Shot.astro';
+import Ext from '../../components/Ext.astro';
+import Rail from '../../components/Rail.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import ProvaSketch from '../../components/ProvaSketch.astro';
+import { projects, type Project } from '../../data/projects';
+export function getStaticPaths() {
+  return projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: projects[(i + 1) % projects.length] } }));
+}
+interface Props { project: Project; next: Project }
+const { project: p, next } = Astro.props;
+const [lead, ...more] = p.shots;
+---
+<Base title={`${p.name} | matese`} description={p.summary}>
+  <Rail items={projects} base="/work" current={p.slug} label="Projects" />
+  <article class="case">
+    <header class={`case-head sw-${p.swatch}`}>
+      <div>
+        <h1>{p.name}</h1>
+        <p class="case-summary">{p.summary}</p>
+        {p.links.length > 0 && <div class="actions">{p.links.map((l, i) => <Ext class={i ? 'textlink' : 'button'} href={l.href}>{l.live ? `${l.label} ${p.name}` : l.label}</Ext>)}</div>}
+      </div>
+      <Stitch name={p.motif} class="case-motif" />
+    </header>
+    <dl class="facts">
+      <div><dt>What</dt><dd>{p.kind}</dd></div>
+      <div><dt>When</dt><dd>{p.when}</dd></div>
+      <div><dt>Who</dt><dd>{p.team}</dd></div>
+      <div><dt>Built with</dt><dd>{p.stack.join(', ')}</dd></div>
+      {p.links.length > 0 && <div><dt>Links</dt>{p.links.map((l) => <dd><Ext href={l.href}>{l.live ? `${l.label} ${p.name}` : l.label}</Ext>{l.live && <span class="live">Live</span>}</dd>)}</div>}
+    </dl>
+    <section class="case-lead">
+      {p.slug === 'prova' && <ProvaSketch />}
+      {lead?.tall
+        ? <div class="phones">{p.shots.map((s) => <figure><Shot file={s.file} alt={s.alt} zoom={s.caption} sizes="(max-width: 700px) 44vw, 300px" eager /><figcaption>{s.caption}</figcaption></figure>)}</div>
+        : lead && <figure style={`--vt:shot-${p.slug}`}><Shot file={lead.file} alt={lead.alt} zoom={lead.caption} sizes="(max-width: 1240px) 92vw, 1160px" eager /><figcaption>{lead.caption}</figcaption></figure>}
+    </section>
+    <section class="case-text">
+      <div><h2>The project</h2>{p.about.map((t) => <p>{t}</p>)}{p.slug === 'prova' && <p class="note">The thesis is still under way, so this page is only an introduction.</p>}</div>
+      <div><h2>What I did</h2><ul class="crosses">{p.mine.map((t) => <li>{t}</li>)}</ul></div>
+    </section>
+    <section class="steps">
+      <h2>{p.stepsTitle}</h2>
+      <ol style={`--n:${p.steps.length}`}>{p.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+    </section>
+    {!lead?.tall && more.length > 0 && <section class="case-more">{more.map((s) => <figure><Shot file={s.file} alt={s.alt} zoom={s.caption} /><figcaption>{s.caption}</figcaption></figure>)}</section>}
+    <a class={`case-next sw-${next.swatch}`} href={`/work/${next.slug}/`}><span>Next project</span><strong>{next.name}</strong><Stitch name={next.motif} /></a>
+  </article>
+  <Lightbox />
+</Base>

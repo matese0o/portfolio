@@ -1,0 +1,29 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Stitch from './Stitch.astro';
+import { projects } from '../data/projects';
+import { badgeFile, certificates, profile } from '../data/profile';
+// Tiny copies of each screenshot or badge: blurred by CSS, they colour the tile.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.png', { eager: true });
+const badges = import.meta.glob<{ default: ImageMetadata }>('../assets/badges/*.png', { eager: true });
+const tiny = async (src: ImageMetadata) => (await getImage({ src, width: 72, format: 'webp', quality: 70 })).src;
+const work = await Promise.all(projects.map(async (p) => ({ ...p, blur: p.shots[0] && await tiny(shots[`../assets/work/${p.shots[0].file}.png`].default) })));
+const certs = await Promise.all(certificates.map(async (c) => ({ ...c, blur: await tiny(badges[`../assets/badges/${badgeFile(c.slug)}.png`].default) })));
+---
+<section class="directory" id="directory">
+  <h2>Directory</h2>
+  <div class="dir-group">
+    <h3 id="dir-projects">Projects</h3>
+    <ul class="tiles" aria-labelledby="dir-projects">
+      {work.map((p) => <li><a class={`tile sw-${p.swatch}`} href={`/work/${p.slug}/`}>{p.blur ? <img class="blur" src={p.blur} alt="" /> : <span class="blur blur-paper" />}<Stitch name={p.motif} /><span class="label"><strong>{p.short}</strong><span>{p.kind}{p.links.some((l) => l.live) && ', live'}</span></span></a></li>)}
+    </ul>
+  </div>
+  <div class="dir-group">
+    <h3 id="dir-certs">Certificates</h3>
+    <ul class="tiles" aria-labelledby="dir-certs">
+      {certs.map((c) => <li><a class={`tile sw-${c.swatch}`} href={`/certificates/${c.slug}/`}><img class="blur blur-badge" src={c.blur} alt="" /><Stitch name={c.motif} /><span class="label"><strong>{c.short}</strong><span>{c.issuer}, {c.when}</span></span></a></li>)}
+      <li><a class="tile sw-card" href={profile.links[2].href} target="_blank" rel="noopener"><img class="blur" src="/garden.webp" alt="" /><Stitch name="badge" /><span class="label"><strong>All badges</strong><span>On Credly, in a new tab</span></span></a></li>
+    </ul>
+  </div>
+</section>

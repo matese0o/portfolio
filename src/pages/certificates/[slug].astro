@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Badge from '../../components/Badge.astro';
+import Ext from '../../components/Ext.astro';
+import Rail from '../../components/Rail.astro';
+import Stitch from '../../components/Stitch.astro';
+import { certificates, type Certificate } from '../../data/profile';
+export function getStaticPaths() {
+  return certificates.map((cert, i) => ({ params: { slug: cert.slug }, props: { cert, next: certificates[(i + 1) % certificates.length] } }));
+}
+interface Props { cert: Certificate; next: Certificate }
+const { cert: c, next } = Astro.props;
+const badge = c.slug.startsWith('ccna-s') ? 'ccna-srwe' : c.slug.startsWith('ccna-i') ? 'ccna-itn' : c.slug;
+---
+<Base title={`${c.name} | matese`} description={c.about}>
+  <Rail items={certificates} base="/certificates" current={c.slug} label="Certificates" />
+  <article class="case">
+    <header class={`case-head cert-head sw-${c.swatch}`}>
+      <div>
+        <h1>{c.name}</h1>
+        <p class="case-summary">{c.about}</p>
+        <div class="actions"><Ext class="button" href={`https://www.credly.com/badges/${c.credly}/public_url`}>Verify on Credly</Ext></div>
+      </div>
+      <div class="cert-badge"><Badge name={badge} alt={`${c.name} badge`} size={320} /></div>
+    </header>
+    <dl class="facts facts-3">
+      <div><dt>Issued by</dt><dd>{c.issuer}</dd></div>
+      <div><dt>Earned</dt><dd>{c.when}</dd></div>
+      <div><dt>Issued to</dt><dd>Erina Kyla Mates</dd></div>
+    </dl>
+    <section class="covered"><h2>What it covered</h2><ul class="crosses">{c.covered.map((t) => <li>{t}</li>)}</ul></section>
+    {c.parts && <section class="parts"><h2>The eight course badges</h2><ul>{c.parts.map((x) => <li><Badge name={x.badge} alt="" size={132} /><h3>{x.name}</h3><p>{x.text}</p></li>)}</ul></section>}
+    <a class={`case-next sw-${next.swatch}`} href={`/certificates/${next.slug}/`}><span>Next certificate</span><strong>{next.short}</strong><Stitch name={next.motif} /></a>
+  </article>
+</Base>

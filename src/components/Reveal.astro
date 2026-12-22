@@ -1,0 +1,28 @@
+---
+// Scroll transitions. Only content below the first screen is hidden, and only
+// once this script runs, so nothing disappears without JavaScript.
+---
+<script>
+  const what = '.directory h2, .dir-group h3, .tiles li, .work > h2, .feature, .slip, .piece, .certs-sheet, .certs li, .about .polaroid, .about-copy, .skills > div, .case-lead figure, .case-text > div, .steps li, .case-more figure, .crosses li, .case-next, .covered li, .parts li, .contact > h2, .contact-line, .mail, .contact-links';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+    }), { rootMargin: '99999px 0px -9% 0px' }); // anything already scrolled past counts as seen
+    const items = [...document.querySelectorAll<HTMLElement>(what)].filter((el) => el.getBoundingClientRect().top > innerHeight);
+    items.forEach((el) => {
+      const i = [...el.parentElement!.children].indexOf(el);
+      if (el.matches('li, .slip, .skills > div')) el.style.setProperty('--i', String(i % 8));
+      el.classList.add('rv'); seen.observe(el);
+    });
+    // The page changes cloth as each section reaches the middle of the screen.
+    const cloths = [...document.querySelectorAll<HTMLElement>('[data-cloth]')];
+    if (cloths.length) {
+      const inView = new Set<Element>();
+      const mid = new IntersectionObserver((entries) => {
+        entries.forEach((e) => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target));
+        document.body.style.backgroundColor = cloths.find((c) => inView.has(c))?.dataset.cloth ?? '';
+      }, { rootMargin: '-50% 0px -50% 0px' });
+      cloths.forEach((c) => mid.observe(c));
+    }
+  }
+</script>

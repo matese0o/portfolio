@@ -1,0 +1,23 @@
+<dialog class="lightbox" aria-label="Enlarged screenshot">
+  <figure><img alt="" /><figcaption></figcaption></figure>
+  <div class="lightbox-bar"><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><button type="button" data-close>Close</button></div>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>('.lightbox');
+  const shots = [...document.querySelectorAll<HTMLButtonElement>('[data-zoom]')];
+  if (box && shots.length) {
+    const img = box.querySelector('img')!, cap = box.querySelector('figcaption')!;
+    let at = 0;
+    const show = (i: number) => {
+      at = (i + shots.length) % shots.length;
+      const { zoom, caption, alt } = shots[at].dataset;
+      img.src = zoom!; img.alt = alt!; cap.textContent = caption!;
+    };
+    shots.forEach((b, i) => b.addEventListener('click', () => { show(i); box.showModal(); }));
+    box.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => { b.hidden = shots.length < 2; b.addEventListener('click', () => show(at + Number(b.dataset.step))); });
+    box.querySelector('[data-close]')!.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+    box.addEventListener('close', () => shots[at].focus());
+  }
+</script>

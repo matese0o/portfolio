@@ -1,0 +1,54 @@
+---
+import '@fontsource/libre-caslon-condensed/latin-400.css';
+import '@fontsource-variable/familjen-grotesk/index.css';
+import '@fontsource/reenie-beanie/latin-400.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Ext from '../components/Ext.astro';
+import Reveal from '../components/Reveal.astro';
+import { profile } from '../data/profile';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f2ece4" />
+    <meta property="og:site_name" content="matese" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <a class="logo" href="/" aria-label="matese, home"><Logo intro={Astro.url.pathname === '/'} /></a>
+      <nav aria-label="Main">
+        <a href="/#directory">Directory</a><a class="wide" href="/#work">Projects</a><a class="wide" href="/#certificates">Certificates</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="contact" id="contact">
+      <h2>Let’s work together</h2>
+      <p class="contact-line">I’m open to internships, first roles and master’s programmes.</p>
+      <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <ul class="contact-links">
+        {profile.links.map((l) => <li><Ext href={l.href}>{l.label}</Ext></li>)}
+        <li><Ext href="/Erina-Mates-CV.pdf">CV (PDF)</Ext></li>
+      </ul>
+      <div class="sign"><Logo label="matese" /><p>{profile.name}, Cebu City</p></div>
+    </footer>
+    <Reveal />
+  </body>
+</html>

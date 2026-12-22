@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import Portrait from '../components/Portrait.astro';
+import Thread from '../components/Thread.astro';
+import photo from '../assets/erina.png';
+import Ext from '../components/Ext.astro';
+import Stitch from '../components/Stitch.astro';
+import Directory from '../components/Directory.astro';
+import Shot from '../components/Shot.astro';
+import Badge from '../components/Badge.astro';
+import ProvaSketch from '../components/ProvaSketch.astro';
+import { projects } from '../data/projects';
+import { badgeFile, certificates, skills } from '../data/profile';
+const [prova, ...rest] = projects;
+---
+<Base title="matese | Erina Mates, Computer Science student and developer" description="Portfolio of Erina Mates (matese), a Computer Science student in Cebu City who builds AI tools, web and mobile apps, and games.">
+  <section class="hero">
+    <div class="hero-copy">
+      <Stitch name="matese" class="wordmark" />
+      <div class="card">
+        <h1>Erina Mates builds AI tools, web and mobile apps, and games.</h1>
+        <p>I’m a Computer Science student in Cebu City who cares about the whole product: the logic underneath, the tests around it, and the interface people use.</p>
+      </div>
+      <div class="actions"><a class="button" href="#directory">Browse my work</a><Ext class="textlink" href="/Erina-Mates-CV.pdf">View my CV</Ext></div>
+    </div>
+    <div class="frame"><Portrait /></div>
+  </section>
+
+  <Directory />
+
+  <section class="work" id="work" data-cloth="#e7e9da">
+    <h2>Projects</h2>
+    <div class="pin">
+    <article class="feature">
+      <div class="feature-copy">
+        <Stitch name={prova.motif} />
+        <h3><a href={`/work/${prova.slug}/`}>{prova.name}</a></h3>
+        <p class="meta">{prova.kind}, {prova.when}</p>
+        <p>{prova.summary}</p>
+        <a class="textlink" href={`/work/${prova.slug}/`}>Read about PROVA</a>
+      </div>
+      <ProvaSketch />
+    </article>
+    </div>
+    <div class="collage">
+      {rest.map((p) => (
+        <article class={`piece piece-${p.slug} sw-${p.swatch}`}>
+          <a class="piece-shot" style={`--vt:shot-${p.slug}`} href={`/work/${p.slug}/`} tabindex="-1" aria-hidden="true"><Shot file={p.shots[0].file} alt="" /></a>
+          <div class="piece-copy">
+            <Stitch name={p.motif} />
+            <div>
+              <h3><a href={`/work/${p.slug}/`}>{p.name}</a></h3>
+              <p class="meta">{p.kind}, {p.when}</p>
+              <p>{p.summary}</p>
+              <div class="piece-links"><a class="textlink" href={`/work/${p.slug}/`}>Case study<span class="sr">: {p.name}</span></a>{p.links.map((l) => <Ext class="textlink" href={l.href}>{l.live ? `${l.label} ${p.name}` : l.label}</Ext>)}</div>
+            </div>
+          </div>
+        </article>
+      ))}
+      <Thread />
+    </div>
+  </section>
+
+  <section class="certs" id="certificates" data-cloth="#e0e7ec">
+    <div class="certs-sheet">
+    <h2>Certificates</h2>
+    <ol>
+      {certificates.map((c) => (
+        <li><a href={`/certificates/${c.slug}/`}>
+          <Badge name={badgeFile(c.slug)} alt="" size={96} />
+          <span class="cert-name"><strong>{c.name}</strong><span>{c.note}</span></span>
+          <span class="when">{c.when}</span>
+        </a></li>
+      ))}
+    </ol>
+    </div>
+  </section>
+
+  <section class="about" id="about" data-cloth="#f5ecd0">
+    <div class="polaroid"><Image src={photo} alt="Erina Mates in a black blazer and glasses" widths={[320, 480, 640]} sizes="320px" format="webp" /><p class="hand">that’s me!</p></div>
+    <div class="about-copy">
+      <h2>About me</h2>
+      <p>I’m studying for a BS in Computer Science at the University of San Carlos, which I started in 2023. Before that I took the STEM track at Cebu Doctors’ University.</p>
+      <p>I like work that sits between disciplines. My thesis joins machine learning to how people learn maths, and I tend to end up caring about the interface as much as the engine behind it.</p>
+      <p>I’m still exploring where to specialise, so I’ve been learning broadly: AI, data, networks and security.</p>
+    </div>
+    <dl class="skills">{skills.map((s) => <div><dt>{s.name}</dt><dd>{s.items}</dd></div>)}</dl>
+  </section>
+</Base>

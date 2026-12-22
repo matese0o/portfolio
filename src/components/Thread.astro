@@ -1,0 +1,65 @@
+---
+// A running stitch that sews its way between the projects as you scroll.
+---
+<svg class="thread" data-thread aria-hidden="true">
+  <defs><mask id="sewn" maskUnits="userSpaceOnUse" x="0" y="-200" width="100%" height="200%"><path class="thread-mask" /></mask></defs>
+  <path class="thread-line" mask="url(#sewn)" />
+  <g class="needle"><path d="M-2 0C6-3.2 14-2.6 44 0 14 2.6 6 3.2-2 0Z" /><path class="needle-eye" d="M3 0H10" /></g>
+</svg>
+<script>
+  const svg = document.querySelector<SVGSVGElement>('[data-thread]');
+  if (svg) {
+    const box = svg.parentElement!;
+    const mask = svg.querySelector<SVGPathElement>('.thread-mask')!, line = svg.querySelector<SVGPathElement>('.thread-line')!, needle = svg.querySelector<SVGGElement>('.needle')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let total = 0, end = 0, start = 0, now = 0, frame = 0;
+
+    const build = () => {
+      const p = [...box.querySelectorAll<HTMLElement>('.piece')];
+      total = 0;
+      svg.style.display = 'none';
+      if (innerWidth <= 860 || p.length < 2) return;
+      svg.style.display = '';
+      start = -parseFloat(getComputedStyle(box).marginTop);
+      const rows: { x: number; top: number; bottom: number }[] = [];
+      for (let i = 0; i + 1 < p.length; i += 2) {
+        const [a, b] = [p[i], p[i + 1]];
+        rows.push({ x: (a.offsetLeft + a.offsetWidth + b.offsetLeft) / 2, top: Math.min(a.offsetTop, b.offsetTop), bottom: Math.max(a.offsetTop + a.offsetHeight, b.offsetTop + b.offsetHeight) });
+      }
+      let d = `M${rows[0].x} ${start}`;
+      rows.forEach((r, i) => {
+        d += `V${r.bottom}`;
+        const n = rows[i + 1];
+        if (n) d += `C${r.x} ${n.top} ${n.x} ${r.bottom} ${n.x} ${n.top}`;
+      });
+      end = rows[rows.length - 1].bottom;
+      line.setAttribute('d', d); mask.setAttribute('d', d);
+      total = line.getTotalLength();
+      mask.style.strokeDasharray = `${total}`;
+      wake();
+    };
+    // The path only ever runs downwards, so a height maps to one length.
+    const lengthAt = (y: number) => {
+      if (y <= start) return 0;
+      if (y >= end) return total;
+      let a = 0, b = total;
+      for (let i = 0; i < 14; i++) { const m = (a + b) / 2; if (line.getPointAtLength(m).y < y) a = m; else b = m; }
+      return a;
+    };
+    const tick = () => {
+      frame = 0;
+      if (!total) return;
+      const want = calm ? total : lengthAt(innerHeight * .62 - box.getBoundingClientRect().top);
+      now += (want - now) * (calm ? 1 : .14);
+      if (Math.abs(want - now) < .5) now = want;
+      mask.style.strokeDashoffset = `${total - now}`;
+      const p = line.getPointAtLength(now), q = line.getPointAtLength(Math.max(0, now - 6)), r = line.getPointAtLength(Math.min(total, now + 6));
+      needle.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${Math.atan2(r.y - q.y, r.x - q.x) * 180 / Math.PI})`);
+      needle.style.opacity = !calm && now > 1 && now < total ? '1' : '0';
+      if (now !== want) wake();
+    };
+    function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+    addEventListener('scroll', wake, { passive: true });
+    new ResizeObserver(build).observe(box);
+  }
+</script>

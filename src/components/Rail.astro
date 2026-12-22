@@ -1,0 +1,10 @@
+---
+import Stitch from './Stitch.astro';
+interface Item { slug: string; short: string; motif: string; swatch: string }
+interface Props { items: Item[]; base: string; current: string; label: string }
+const { items, base, current, label } = Astro.props;
+---
+<nav class="rail" aria-label={label}>
+  <a class="rail-back" href="/#directory">Directory</a>
+  <ul>{items.map((i) => <li><a class={`sw-${i.swatch}`} href={`${base}/${i.slug}/`} aria-current={i.slug === current ? 'page' : undefined}><Stitch name={i.motif} solid /><span>{i.short}</span></a></li>)}</ul>
+</nav>
