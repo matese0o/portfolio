@@ -18,7 +18,7 @@ npm run build    # writes the finished site to dist/
 | --- | --- |
 | Projects | `src/data/projects.ts` |
 | Certificates, skills, contact links | `src/data/profile.ts` |
-| Logo | `src/components/Logo.astro`, small icon in `public/favicon.svg` |
+| Logo | `src/components/Logo.astro`, small icon in `public/matese-icon.svg` |
 | Cross-stitch patterns | `src/data/motifs.ts` |
 | Stitched portrait | `src/components/Portrait.astro` |
 | Change between pages | `src/components/Curtain.astro` |
