@@ -5,5 +5,6 @@ import { defineConfig } from 'astro/config';
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export default defineConfig({
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   site: host ? `https://${host}` : 'http://localhost:4321',
 });

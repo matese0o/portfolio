@@ -1,0 +1,94 @@
+---
+// The change between pages: stitches cover the screen, turn into pixels in the
+// next page's colour, show its name, then clear. The menu stays where it is.
+import { projects } from '../data/projects';
+import { certificates } from '../data/profile';
+const cloth: Record<string, string> = { sage: '#bcc6a8', sky: '#b9ccdb', butter: '#eee3a0', rose: '#e6b9c0', pink: '#f6d9ee', plum: '#43203c' };
+const places: Record<string, [string, string]> = {
+  '/': ['matese', cloth.pink], '/work/': ['Projects', cloth.sage], '/certificates/': ['Certificates', cloth.sky], '/about/': ['About me', cloth.butter],
+};
+projects.forEach((p) => { places[`/work/${p.slug}/`] = [p.short, cloth[p.swatch]]; });
+certificates.forEach((c) => { places[`/certificates/${c.slug}/`] = [c.short, cloth[c.swatch]]; });
+---
+<div class="curtain" aria-hidden="true" data-places={JSON.stringify(places)}><canvas></canvas><span></span></div>
+<script is:inline>
+  // Runs before the page is painted, so the new page starts out covered.
+  (() => {
+    let to; try { to = JSON.parse(sessionStorage.getItem('curtain')); sessionStorage.removeItem('curtain'); } catch {}
+    if (!to || to.path !== location.pathname) return;
+    const root = document.documentElement, el = document.querySelector('.curtain');
+    el.style.setProperty('--cloth', to.colour); el.classList.toggle('dark', to.colour === '#43203c');
+    el.querySelector('span').textContent = to.name; root.classList.add('is-covered');
+    setTimeout(() => root.classList.remove('is-covered'), 3000); // never leave anyone behind the curtain
+  })();
+</script>
+<script>
+  const root = document.documentElement, el = document.querySelector<HTMLElement>('.curtain')!, label = el.querySelector('span')!, canvas = el.querySelector('canvas')!;
+  const places: Record<string, [string, string]> = JSON.parse(el.dataset.places!);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let leaving = false;
+
+  // side 1 covers the screen, side 0 clears it
+  const sweep = (colour: string, side: 0 | 1, ms: number) => new Promise<void>((done) => {
+    const dpr = Math.min(devicePixelRatio, 1.5), w = innerWidth, h = innerHeight, ctx = canvas.getContext('2d')!;
+    canvas.width = w * dpr; canvas.height = h * dpr; ctx.scale(dpr, dpr); ctx.lineCap = 'round';
+    const size = Math.max(34, Math.min(64, w / 22)), cols = Math.ceil(w / size), rows = Math.ceil(h / size);
+    const cells = Array.from({ length: cols * rows }, (_, i) => ({ x: i % cols, y: Math.floor(i / cols), wait: (i % cols) / cols * .5 + Math.random() * .22, accent: Math.random() < .1 }));
+    const start = performance.now();
+    const draw = (now: number) => {
+      const t = Math.min(1, (now - start) / ms);
+      ctx.clearRect(0, 0, w, h);
+      for (const c of cells) {
+        let q = Math.max(0, Math.min(1, (t - c.wait) / .28));
+        if (!side) q = 1 - q;
+        if (q <= 0) continue;
+        const X = c.x * size, Y = c.y * size;
+        if (q < .5) { // a cross being sewn
+          const a = size * .2, l = size * .6, one = Math.min(1, q * 4), two = Math.max(0, q * 4 - 1); // one leg, then the other
+          ctx.strokeStyle = c.accent ? '#b8567c' : colour; ctx.lineWidth = size * .24; ctx.beginPath();
+          ctx.moveTo(X + a, Y + a); ctx.lineTo(X + a + l * one, Y + a + l * one); if (two) { ctx.moveTo(X + size - a, Y + a); ctx.lineTo(X + size - a - l * two, Y + a + l * two); } ctx.stroke();
+        } else { // a pixel filling its square
+          const s = size * (.7 + (q - .5) * .6) + 1;
+          ctx.fillStyle = c.accent && q < .9 ? '#b8567c' : colour; ctx.fillRect(X + (size - s) / 2, Y + (size - s) / 2, s, s);
+        }
+      }
+      if (t < 1) requestAnimationFrame(draw); else done();
+    };
+    requestAnimationFrame(draw);
+  });
+
+  const reset = () => { leaving = false; root.classList.remove('is-covered', 'is-sweeping', 'is-named'); canvas.width = 0; };
+
+  // Arriving
+  if (root.classList.contains('is-covered')) {
+    const colour = el.style.getPropertyValue('--cloth');
+    root.classList.add('is-sweeping');
+    setTimeout(async () => {
+      const clear = sweep(colour, 0, 620);
+      requestAnimationFrame(() => root.classList.remove('is-covered'));
+      await clear; reset();
+    }, 260);
+  }
+
+  // Leaving
+  document.addEventListener('click', async (e) => {
+    const a = (e.target as Element).closest?.('a');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download') || calm.matches) return;
+    const url = new URL(a.href), place = places[url.pathname];
+    if (url.origin !== location.origin || !place || url.pathname === location.pathname) return;
+    // A screenshot grows into its own page instead, where the browser can do that.
+    if (a.matches('.piece-shot') && 'onpagereveal' in window) return;
+    e.preventDefault();
+    if (leaving) return;
+    leaving = true;
+    const [name, colour] = place;
+    el.style.setProperty('--cloth', colour); el.classList.toggle('dark', colour === '#43203c'); label.textContent = name;
+    root.classList.add('is-sweeping');
+    setTimeout(() => root.classList.add('is-named'), 230);
+    await sweep(colour, 1, 560);
+    try { sessionStorage.setItem('curtain', JSON.stringify({ path: url.pathname, name, colour })); } catch {}
+    location.href = url.href;
+  });
+  addEventListener('pageswap', (e) => { const vt = (e as any).viewTransition; if (!leaving || !vt) return; vt.ready?.catch(() => {}); vt.finished?.catch(() => {}); vt.skipTransition(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) reset(); }); // back button
+</script>

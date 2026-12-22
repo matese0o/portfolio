@@ -1,0 +1,10 @@
+---
+import Stitch from './Stitch.astro';
+interface Props { title: string; swatch: string; motifs: string[] }
+const { title, swatch, motifs } = Astro.props;
+---
+<header class={`page-head sw-${swatch}`}>
+  <h1>{title}</h1>
+  <p><slot /></p>
+  <div class="page-motifs" aria-hidden="true">{motifs.map((m, i) => <Stitch name={m} style={`--i:${i}`} />)}</div>
+</header>

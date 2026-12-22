@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Feature from '../../components/Feature.astro';
+import Collage from '../../components/Collage.astro';
+import { projects } from '../../data/projects';
+---
+<Base title="Projects | matese" description="Projects by Erina Mates: an AI thesis, a browser game, a CPU scheduling simulator, and web and mobile apps.">
+  <PageHead title="Projects" swatch="sage" motifs={projects.map((p) => p.motif)}>A thesis, a game, a simulator, and apps for studying, laundry, healthcare supplies and bread.</PageHead>
+  <section class="work" data-cloth="#e7e9da">
+    <Feature />
+    <Collage items={projects.slice(1)} />
+  </section>
+</Base>

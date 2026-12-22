@@ -53,8 +53,9 @@ export const projects: Project[] = [
     stack: ['Java', 'Swing', 'JUnit', 'CheerpJ'],
     links: [{ label: 'Play', href: 'https://goatscape.dcism.org', live: true }, { label: 'Code on GitHub', href: 'https://github.com/matese0o/Goatscape' }],
     shots: [
-      { file: 'goat-play', alt: 'Goatscape gameplay: a white goat on a rocky cliff dodging falling stones', caption: 'Warning signs mark where the next rock will land.' },
       { file: 'goat-home', alt: 'Goatscape home screen with the goat skin picker and play button', caption: 'The home screen, with the skin picker.' },
+      { file: 'goat-howto', alt: 'Goatscape how to play screen listing the goal, controls, altitude zones, hazards and pickups', caption: 'How to play: the controls, hazards, pickups and altitude zones.' },
+      { file: 'goat-play', alt: 'Goatscape gameplay: a white goat on a rocky cliff dodging falling stones', caption: 'Warning signs mark where the next rock will land.' },
       { file: 'goat-avalanche', alt: 'An avalanche crossing the snowfield with one safe gap', caption: 'An avalanche in the snowfields. There is always one safe gap.' },
     ],
   },

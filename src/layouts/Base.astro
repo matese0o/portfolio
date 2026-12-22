@@ -5,10 +5,12 @@ import '@fontsource/reenie-beanie/latin-400.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Ext from '../components/Ext.astro';
+import Curtain from '../components/Curtain.astro';
 import Reveal from '../components/Reveal.astro';
 import { profile } from '../data/profile';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
+const menu = [['/work/', 'Projects'], ['/certificates/', 'Certificates'], ['/about/', 'About']];
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -35,9 +37,10 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <header class="nav">
       <a class="logo" href="/" aria-label="matese, home"><Logo intro={Astro.url.pathname === '/'} /></a>
       <nav aria-label="Main">
-        <a href="/#directory">Directory</a><a class="wide" href="/#work">Projects</a><a class="wide" href="/#certificates">Certificates</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+        {menu.map(([href, name]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'true' : undefined}>{name}</a>)}<a href="#contact">Contact</a>
       </nav>
     </header>
+    <Curtain />
     <main id="main"><slot /></main>
     <footer class="contact" id="contact">
       <h2>Let’s work together</h2>

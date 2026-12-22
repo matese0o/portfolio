@@ -1,8 +1,8 @@
 ---
 import { motifs } from '../data/motifs';
 // solid: filled squares, for sizes too small to show each cross.
-interface Props { name: string; class?: string; solid?: boolean; label?: string }
-const { name, class: cls, solid, label } = Astro.props;
+interface Props { name: string; style?: string; class?: string; solid?: boolean; label?: string }
+const { name, style, class: cls, solid, label } = Astro.props;
 const rows = motifs[name];
 const w = Math.max(...rows.map((r) => r.length));
 const d: Record<string, string> = {};
@@ -11,6 +11,6 @@ rows.forEach((r, y) => [...r].forEach((c, x) => {
   d[c] = (d[c] ?? '') + (solid ? `M${x} ${y}h1v1h-1z` : `M${x + .18} ${y + .18}l.64 .64M${x + .82} ${y + .18}l-.64 .64`);
 }));
 ---
-<svg class:list={['stitch', cls, { solid }]} viewBox={`0 0 ${w} ${rows.length}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+<svg class:list={['stitch', cls, { solid }]} style={style} viewBox={`0 0 ${w} ${rows.length}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
   {Object.entries(d).map(([c, path]) => <path d={path} class={`t-${c}`} />)}
 </svg>

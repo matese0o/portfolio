@@ -3,7 +3,7 @@
 // once this script runs, so nothing disappears without JavaScript.
 ---
 <script>
-  const what = '.directory h2, .dir-group h3, .tiles li, .work > h2, .feature, .slip, .piece, .certs-sheet, .certs li, .about .polaroid, .about-copy, .skills > div, .case-lead figure, .case-text > div, .steps li, .case-more figure, .crosses li, .case-next, .covered li, .parts li, .contact > h2, .contact-line, .mail, .contact-links';
+  const what = '.directory h2, .dir-group h3, .tiles li, .work > h2, .feature, .slip, .piece, .certs-sheet, .certs li, .more, .skills-title, .about .polaroid, .about-copy, .skills > div, .case-lead figure, .case-text > div, .steps li, .case-more figure, .crosses li, .case-next, .covered li, .parts li, .contact > h2, .contact-line, .mail, .contact-links';
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }

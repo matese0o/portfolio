@@ -21,6 +21,7 @@ npm run build    # writes the finished site to dist/
 | Logo | `src/components/Logo.astro`, small icon in `public/favicon.svg` |
 | Cross-stitch patterns | `src/data/motifs.ts` |
 | Stitched portrait | `src/components/Portrait.astro` |
+| Change between pages | `src/components/Curtain.astro` |
 | Scroll transitions | `src/components/Reveal.astro`, `src/components/Thread.astro` |
 | Home page text | `src/pages/index.astro` |
 | Colours and layout | `src/styles/global.css` |

@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Ext from '../components/Ext.astro';
+import photo from '../assets/erina.png';
+import { skills } from '../data/profile';
+---
+<Base title="About | matese" description="About Erina Mates, a Computer Science student in Cebu City: studies, skills and interests.">
+  <PageHead title="About me" swatch="butter" motifs={['chip', 'robot', 'bars', 'globe']}>Computer Science student in Cebu City, and the person behind the stitches.</PageHead>
+  <section class="about" data-cloth="#f5ecd0">
+    <div class="polaroid"><Image src={photo} alt="Erina Mates in a black blazer and glasses" widths={[320, 480, 640]} sizes="320px" format="webp" /><p class="hand">that’s me!</p></div>
+    <div class="about-copy">
+      <p>I’m studying for a BS in Computer Science at the University of San Carlos, which I started in 2023. Before that I took the STEM track at Cebu Doctors’ University.</p>
+      <p>I like work that sits between disciplines. My thesis joins machine learning to how people learn maths, and I tend to end up caring about the interface as much as the engine behind it.</p>
+      <p>I’m still exploring where to specialise, so I’ve been learning broadly: AI, data, networks and security.</p>
+      <div class="actions"><Ext class="button" href="/Erina-Mates-CV.pdf">View my CV</Ext></div>
+    </div>
+    <h2 class="skills-title">Skills</h2>
+    <dl class="skills">{skills.map((s) => <div><dt>{s.name}</dt><dd>{s.items}</dd></div>)}</dl>
+    <h2 class="skills-title">Education</h2>
+    <dl class="skills schools">
+      <div><dt>University of San Carlos</dt><dd>BS in Computer Science, Cebu City. 2023 to present.</dd></div>
+      <div><dt>Cebu Doctors’ University</dt><dd>STEM track, Mandaue City. August 2019 to June 2021.</dd></div>
+    </dl>
+  </section>
+</Base>

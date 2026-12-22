@@ -1,0 +1,26 @@
+---
+import Stitch from './Stitch.astro';
+import Shot from './Shot.astro';
+import Ext from './Ext.astro';
+import Thread from './Thread.astro';
+import type { Project } from '../data/projects';
+interface Props { items: Project[] }
+const { items } = Astro.props;
+---
+<div class="collage">
+  {items.map((p) => (
+    <article class={`piece piece-${p.slug} sw-${p.swatch}`}>
+      <a class="piece-shot" style={`--vt:shot-${p.slug}`} href={`/work/${p.slug}/`} tabindex="-1" aria-hidden="true"><Shot file={p.shots[0].file} alt="" /></a>
+      <div class="piece-copy">
+        <Stitch name={p.motif} />
+        <div>
+          <h3><a href={`/work/${p.slug}/`}>{p.name}</a></h3>
+          <p class="meta">{p.kind}, {p.when}</p>
+          <p>{p.summary}</p>
+          <div class="piece-links"><a class="textlink" href={`/work/${p.slug}/`}>Case study<span class="sr">: {p.name}</span></a>{p.links.map((l) => <Ext class="textlink" href={l.href}>{l.live ? `${l.label} ${p.name}` : l.label}</Ext>)}</div>
+        </div>
+      </div>
+    </article>
+  ))}
+  <Thread />
+</div>

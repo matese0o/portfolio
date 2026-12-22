@@ -1,0 +1,18 @@
+---
+import Stitch from './Stitch.astro';
+import ProvaSketch from './ProvaSketch.astro';
+import { projects } from '../data/projects';
+const prova = projects[0];
+---
+<div class="pin">
+  <article class="feature">
+    <div class="feature-copy">
+      <Stitch name={prova.motif} />
+      <h3><a href={`/work/${prova.slug}/`}>{prova.name}</a></h3>
+      <p class="meta">{prova.kind}, {prova.when}</p>
+      <p>{prova.summary}</p>
+      <a class="textlink" href={`/work/${prova.slug}/`}>Read about PROVA</a>
+    </div>
+    <ProvaSketch />
+  </article>
+</div>
