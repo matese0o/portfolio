@@ -9,6 +9,7 @@
   --olive: #aaa03a;
   --butter: #eee3a0;
   --sky: #b9ccdb;
+  --script: 'Gwendolyn', cursive;
   --serif: 'Libre Caslon Condensed', Georgia, serif;
   --sans: 'Familjen Grotesk Variable', system-ui, sans-serif;
   --hand: 'Reenie Beanie', cursive;
@@ -113,10 +114,14 @@ p { text-wrap: pretty; }
 .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem clamp(2.5rem, 7vw, 8rem); padding: clamp(3rem, 6vw, 5.5rem) var(--gut); background: #98a27c; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url(/garden.webp) center / cover; }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: url(/grain.png); opacity: .34; mix-blend-mode: soft-light; }
-.wordmark { --t1: var(--pink); width: 100%; max-width: 54rem; filter: drop-shadow(0 2px 0 var(--plum)) drop-shadow(0 0 1px var(--plum)) drop-shadow(0 0 1px var(--plum)); animation: sew 1.5s steps(47) both; }
+.script { font-family: var(--script); font-weight: 700; color: var(--pink); line-height: .86; letter-spacing: 0; -webkit-text-stroke: .055em var(--plum); paint-order: stroke fill; }
+.hero .script { width: fit-content; margin-left: -.04em; font-size: clamp(6rem, 14vw, 12.5rem); rotate: -5deg; }
+.script span { display: block; animation: write .9s cubic-bezier(.5, 0, .3, 1) .15s backwards; }
+.script span + span { margin-left: .5em; animation-delay: .75s; }
+@keyframes write { from { clip-path: inset(-30% 110% -40% -20%); } to { clip-path: inset(-30% -25% -40% -20%); } }
 @keyframes sew { from { clip-path: inset(-6% 100% -8% -2%); } to { clip-path: inset(-6% -2% -8% -2%); } }
 .card { max-width: 40rem; margin: clamp(2rem, 4vw, 3rem) 0 1.6rem; padding: 1.5rem 1.7rem; background: var(--card); box-shadow: var(--shadow); rotate: -.5deg; }
-.hero h1 { font-size: clamp(1.85rem, 3.1vw, 2.65rem); }
+.card .lede { margin: 0; font: clamp(1.85rem, 3.1vw, 2.65rem)/1.04 var(--serif); text-wrap: balance; }
 .card p { margin-top: .75rem; font-size: 1.1rem; line-height: 1.5; }
 .hero .textlink { background: var(--card); padding: .6rem 1rem; box-shadow: var(--shadow); }
 .frame { position: relative; width: clamp(14rem, 23vw, 20rem); padding: .9rem; background: var(--card); box-shadow: var(--shadow); rotate: 2deg; }
@@ -125,8 +130,19 @@ p { text-wrap: pretty; }
 .portrait::after { content: ''; position: absolute; inset: .45rem; border: 1.5px dashed rgb(67 32 60 / .5); pointer-events: none; }
 .portrait canvas { width: 100%; height: 100%; translate: 0 3%; }
 
+/* The sentence that assembles from pixels */
+@property --fill { syntax: '<percentage>'; inherits: false; initial-value: 120%; }
+.creed { padding: clamp(5rem, 13vw, 12rem) var(--gut) clamp(3rem, 8vw, 7rem); overflow-x: clip; }
+.creed span { display: block; }
+.creed-intro { font-size: clamp(1.2rem, 1.9vw, 1.6rem); }
+.creed .creed-line { display: flex; align-items: center; gap: .35em; width: fit-content; margin-top: clamp(1.75rem, 5vw, 4.5rem); font: clamp(2.7rem, 7.2vw, 7.75rem)/1 var(--serif); letter-spacing: -.025em; }
+.creed-line:nth-of-type(3) { margin-left: auto; }
+.creed-line .stitch { flex: none; width: .85em; height: .85em; }
+.creed-line > span { padding: .08em .04em .22em; margin-bottom: -.14em; }
+
 /* Directory */
 .directory { padding: clamp(3.5rem, 7vw, 6rem) var(--gut) clamp(3rem, 6vw, 5rem); max-width: 100rem; margin: auto; }
+.directory { scroll-margin-top: -4rem; }
 .directory h2 { margin-bottom: 1.75rem; }
 .live { margin-left: .6rem; padding: .1rem .45rem; background: var(--plum); color: var(--pink); font-size: .8rem; }
 .dir-group + .dir-group { margin-top: 2rem; }
@@ -346,7 +362,6 @@ dt { font: 1.5rem/1.2 var(--serif); margin-bottom: .2rem; }
     .hero::before { animation: drift linear both; animation-timeline: var(--page); animation-range: 0 100vh; }
     /* Leaving the hero: the framed portrait slips away faster than the name */
     .frame { animation: slip-off linear both; animation-timeline: var(--page); animation-range: 0 90vh; }
-    .hero .wordmark { translate: 0 0; }
     .hero-copy { animation: linger linear both; animation-timeline: var(--page); animation-range: 0 90vh; }
     @keyframes slip-off { to { transform: translateY(-7rem) rotate(9deg); } }
     @keyframes linger { to { transform: translateY(5rem); } }
@@ -358,6 +373,27 @@ dt { font: 1.5rem/1.2 var(--serif); margin-bottom: .2rem; }
     :is(.directory h2, .work > h2, .certs h2, .about h2, .contact > h2)::after { content: ''; position: absolute; inset: auto 0 0; height: 4px; background: repeating-linear-gradient(90deg, var(--thread, #b8567c) 0 16px, transparent 16px 25px); animation: pull linear both; animation-timeline: var(--seen); animation-range: entry 100% cover 48%; }
     .contact { --thread: var(--plum); }
     @keyframes pull { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+    /* Each phrase slides in while its letters fill up, pixel by pixel */
+    .creed-line { --from-x: -14vw; animation: slide-in linear both; animation-timeline: var(--seen); animation-range: entry 0% cover 46%; }
+    .creed-line:nth-of-type(3) { --from-x: 14vw; }
+    .creed-line > span { mask-image: linear-gradient(90deg, #000 var(--fill), transparent 0), linear-gradient(#000 var(--fill), transparent 0); mask-size: .095em .095em; mask-composite: intersect; animation: pixels linear both; animation-timeline: var(--seen); animation-range: entry 20% cover 44%; }
+    .creed-line .stitch { animation: sew linear both; animation-timeline: var(--seen); animation-range: cover 22% cover 46%; }
+    @keyframes slide-in { from { transform: translateX(var(--from-x)); } }
+    @keyframes pixels { from { --fill: 0%; } to { --fill: 120%; } }
+
+    /* The directory opens like a swatch book: a fanned stack that spreads into rows */
+    @media (min-width: 1101px) and (min-height: 820px) {
+      .tiles { view-timeline: --book block; --opening: --book; --until: 38%; }
+      .dir-group + .dir-group .tiles { --until: 21%; }
+      .tiles li.rv.rv { opacity: 1; }
+      .tiles li, .tiles li.rv.in { transform-origin: 50% 130%; animation: open-book linear both; animation-timeline: var(--opening); animation-range: entry 0% cover var(--until); }
+      .tiles li:nth-child(1) { --n: -3; } .tiles li:nth-child(2) { --n: -2; } .tiles li:nth-child(3) { --n: -1; } .tiles li:nth-child(4) { --n: 0; } .tiles li:nth-child(5) { --n: 1; } .tiles li:nth-child(6) { --n: 2; } .tiles li:nth-child(7) { --n: 3; }
+      @keyframes open-book {
+        from { transform: translateX(calc(var(--n) * (-100% - clamp(.6rem, 1vw, 1rem)))) rotate(calc(var(--n) * 5deg)); }
+        35% { transform: translateX(calc(var(--n) * (-100% - clamp(.6rem, 1vw, 1rem)))) rotate(calc(var(--n) * 11deg)); }
+      }
+    }
 
     /* Screenshots float a little inside their paper */
     .piece:not(.piece-offcourse) .piece-shot img { animation: float linear both; animation-timeline: var(--seen); }

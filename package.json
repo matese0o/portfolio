@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource/gwendolyn": "^5.3.1",
     "@fontsource/libre-caslon-condensed": "^5.3.2",
     "@fontsource/reenie-beanie": "^5.3.1",
     "astro": "^7.5.3"
