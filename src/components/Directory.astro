@@ -23,7 +23,21 @@ const certs = await Promise.all(certificates.map(async (c) => ({ ...c, blur: awa
     <h3 id="dir-certs">Certificates</h3>
     <ul class="tiles" aria-labelledby="dir-certs">
       {certs.map((c) => <li><a class={`tile sw-${c.swatch}`} href={`/certificates/${c.slug}/`}><img class="blur blur-badge" src={c.blur} alt="" /><Stitch name={c.motif} /><span class="label"><strong>{c.short}</strong><span>{c.issuer}, {c.when}</span></span></a></li>)}
-      <li><a class="tile sw-card" href={profile.links[2].href} target="_blank" rel="noopener"><img class="blur" src="/garden.webp" alt="" /><Stitch name="badge" /><span class="label"><strong>All badges</strong><span>On Credly, in a new tab</span></span></a></li>
+      <li><a class="tile sw-plum" href={profile.credly} target="_blank" rel="noopener"><Stitch name="badge" /><span class="label"><strong>All badges</strong><span class="ext">On Credly<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" /></svg><span class="sr"> (opens in a new tab)</span></span></span></a></li>
     </ul>
   </div>
 </section>
+
+<script>
+  // Tiles lean towards the cursor, like a card being picked up.
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll<HTMLElement>('.tile').forEach((tile) => {
+      tile.addEventListener('pointermove', (e) => {
+        const b = tile.parentElement!.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (e.clientX - b.left) / b.width * 2 - 1)), y = Math.max(-1, Math.min(1, (e.clientY - b.top) / b.height * 2 - 1));
+        tile.style.setProperty('--x', x.toFixed(2)); tile.style.setProperty('--y', y.toFixed(2));
+      });
+      tile.addEventListener('pointerleave', () => { tile.style.removeProperty('--x'); tile.style.removeProperty('--y'); });
+    });
+  }
+</script>

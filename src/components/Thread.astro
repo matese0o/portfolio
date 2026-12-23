@@ -18,11 +18,14 @@
       const p = [...box.querySelectorAll<HTMLElement>('.piece')];
       total = 0;
       svg.style.display = 'none';
-      if (innerWidth <= 860 || p.length < 2) return;
+      if (p.length < 2) return;
       svg.style.display = '';
       start = -parseFloat(getComputedStyle(box).marginTop);
       const rows: { x: number; top: number; bottom: number }[] = [];
-      for (let i = 0; i + 1 < p.length; i += 2) {
+      // One column: the thread runs down the margins and changes side between projects.
+      const gut = parseFloat(getComputedStyle(box.parentElement!).paddingLeft) || 20;
+      if (innerWidth <= 860) p.forEach((a, i) => rows.push({ x: i % 2 ? box.offsetWidth + gut / 2 : -gut / 2, top: a.offsetTop, bottom: a.offsetTop + a.offsetHeight }));
+      else for (let i = 0; i + 1 < p.length; i += 2) {
         const [a, b] = [p[i], p[i + 1]];
         rows.push({ x: (a.offsetLeft + a.offsetWidth + b.offsetLeft) / 2, top: Math.min(a.offsetTop, b.offsetTop), bottom: Math.max(a.offsetTop + a.offsetHeight, b.offsetTop + b.offsetHeight) });
       }

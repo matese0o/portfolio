@@ -5,6 +5,7 @@ import '@fontsource-variable/familjen-grotesk/index.css';
 import '@fontsource/reenie-beanie/latin-400.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
 import Ext from '../components/Ext.astro';
 import Curtain from '../components/Curtain.astro';
 import Reveal from '../components/Reveal.astro';
@@ -49,10 +50,10 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <p class="contact-line">I’m open to internships, first roles and master’s programmes.</p>
       <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
       <ul class="contact-links">
-        {profile.links.map((l) => <li><Ext href={l.href}>{l.label}</Ext></li>)}
-        <li><Ext href="/Erina-Mates-CV.pdf">CV (PDF)</Ext></li>
+        {profile.links.map((l) => <li><Ext href={l.href}><Icon name={l.label} />{l.label === 'Credly' ? <span class="sr">Credly</span> : l.label}</Ext></li>)}
+        <li><Ext href="/Erina-Mates-CV.pdf"><Icon name="CV" />CV (PDF)</Ext></li>
       </ul>
-      <div class="sign"><Logo label="matese" /><p>{profile.name}, Cebu City</p></div>
+      <div class="sign"><Logo label="matese" /><p>{profile.name}, Metro Cebu</p></div>
     </footer>
     <Reveal />
   </body>

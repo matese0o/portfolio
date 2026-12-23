@@ -5,15 +5,88 @@
 <script>
   const what = '.directory h2, .dir-group h3, .tiles li, .work > h2, .feature, .slip, .piece, .certs-sheet, .certs li, .more, .skills-title, .about .polaroid, .about-copy, .skills > div, .case-lead figure, .case-text > div, .steps li, .case-more figure, .crosses li, .case-next, .covered li, .parts li, .contact > h2, .contact-line, .mail, .contact-links';
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-    }), { rootMargin: '99999px 0px -9% 0px' }); // anything already scrolled past counts as seen
-    const items = [...document.querySelectorAll<HTMLElement>(what)].filter((el) => el.getBoundingClientRect().top > innerHeight);
-    items.forEach((el) => {
+    // Where things sit is measured from the layout, so moving an element never
+    // confuses the test. below: not reached yet. above: scrolled past.
+    type Item = { el: HTMLElement; box: HTMLElement; top: number; end: number; at: 'below' | 'on' | 'above'; held?: Animation[]; row: number; fold?: Animation };
+    const groups = [...document.querySelectorAll('.dir-group')];
+    const items: Item[] = [...document.querySelectorAll<HTMLElement>(what)].map((el) => {
       const i = [...el.parentElement!.children].indexOf(el);
       if (el.matches('li, .slip, .skills > div')) el.style.setProperty('--i', String(i % 8));
-      el.classList.add('rv'); seen.observe(el);
+      return { el, box: el.closest<HTMLElement>('.pin') ?? el, top: 0, end: 0, at: 'on', row: el.matches('.tiles li') ? groups.indexOf(el.closest('.dir-group')!) : -1 };
     });
+    const measure = () => {
+      items.forEach((m) => {
+        let y = 0;
+        for (let n: HTMLElement | null = m.box; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+        m.top = y; m.end = y + m.box.offsetHeight;
+      });
+      // Each tile knows how far it is from the middle of its row, to fan out from there.
+      document.querySelectorAll<HTMLElement>('.tiles').forEach((ul) => [...ul.children].forEach((c) => {
+        const li = c as HTMLElement, off = ul.offsetWidth / 2 - (li.offsetLeft - ul.offsetLeft + li.offsetWidth / 2);
+        li.style.setProperty('--dx', `${Math.round(off)}px`); li.style.setProperty('--turn', `${(-off / ul.offsetWidth * 44).toFixed(1)}deg`);
+      }));
+    };
+    // Scrolling back up rewinds the page: whatever left over the top waits there,
+    // then drops back in, last item first.
+    const rewind = (el: HTMLElement) => {
+      const all = [...el.parentElement!.children], i = all.indexOf(el), small = innerWidth < 700;
+      const delay = el.matches('li, .skills > div, .case-text > div') ? ((all.length - 1 - i) % 8) * 65 : 0;
+      const at = { duration: 850, delay, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' as const };
+      const from = el.matches('h2, h3') ? { opacity: 0, translate: `${small ? -1.25 : -3}rem 0` }
+        : el.matches('.piece, .polaroid, .certs-sheet, .case-more figure, .feature') ? { opacity: 0, translate: '0 -5rem', rotate: `${(i % 2 ? 1 : -1) * (small ? 2.5 : 5)}deg` }
+        : { opacity: 0, translate: '0 -3rem' };
+      const moves = [el.animate([from, {}], at)];
+      if (el.matches('.tiles li, .piece, .feature, .case-next')) el.querySelectorAll('.stitch').forEach((s) =>
+        moves.push(s.animate([{ clipPath: 'inset(100% -2% -8% -2%)' }, { clipPath: 'inset(-6% -2% -8% -2%)' }], { ...at, delay: delay + 250, easing: 'steps(14)' })));
+      moves.forEach((m) => m.pause());
+      return moves;
+    };
+    const nav = 72;
+    const release = (m: Item, how: 'play' | 'cancel') => { m.held?.forEach((a) => a[how]()); m.held = undefined; };
+    // Going up, a row of tiles folds back into its stack before it leaves, and
+    // opens again on the way down. Certificates sit lower, so they fold first.
+    // (In wide windows the projects row is already folded by the scroll.)
+    const fold = (m: Item) => {
+      m.fold = m.el.animate([{ transform: 'none' }, { transform: 'translateX(var(--dx)) rotate(var(--turn))' }], { duration: 750, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'forwards' });
+    };
+    const unfold = (m: Item) => {
+      const f = m.fold; if (!f) return;
+      m.fold = undefined; f.reverse(); f.onfinish = () => f.cancel();
+    };
+    let before = scrollY, certsUntil = 0;
+    const update = () => {
+      const y = scrollY, h = innerHeight, last = y >= document.documentElement.scrollHeight - h - 2;
+      const up = y < before, down = y > before, wide = innerWidth > 1100;
+      before = y;
+      // Last first: certificates are always handled before projects.
+      [...items].reverse().forEach((m) => {
+        const top = m.top - y, end = m.end - y;
+        if (end <= nav) {
+          if (m.at !== 'above') { m.el.classList.add('in'); if (!m.el.matches('.slip')) m.held = rewind(m.el); m.at = 'above'; }
+        } else if (top >= h) {
+          if (m.at !== 'below') { release(m, 'cancel'); m.fold?.cancel(); m.fold = undefined; m.el.classList.add('rv'); m.el.classList.remove('in'); m.at = 'below'; }
+        } else if (m.at === 'below') {
+          if (top < h * .91 || last) { m.el.classList.add('in'); m.at = 'on'; }
+        } else if (m.at === 'above' && end - nav > Math.min(110, (m.end - m.top) * .35)) {
+          m.at = 'on';
+          if (m.row === 1) certsUntil = performance.now() + 450;
+          const wait = m.row === 0 ? certsUntil - performance.now() : 0;
+          if (wait > 0) { const held = m.held; m.held = undefined; setTimeout(() => held?.forEach((a) => a.play()), wait); }
+          else release(m, 'play');
+        } else if (m.at === 'on' && m.row >= 0 && !(wide && m.row === 0)) {
+          if (up && !m.fold && top > h * (wide ? .64 : .8)) fold(m);
+          else if (down && m.fold) unfold(m);
+        }
+      });
+    };
+    let frame = 0;
+    const wake = () => { frame ||= requestAnimationFrame(() => { frame = 0; update(); }); };
+    measure(); update();
+    addEventListener('scroll', wake, { passive: true });
+    new ResizeObserver(() => { measure(); wake(); }).observe(document.body);
+    addEventListener('resize', () => { measure(); wake(); });
+    // Keyboard focus never lands on something that is still waiting.
+    document.addEventListener('focusin', (e) => items.forEach((m) => { if (m.el.contains(e.target as Node)) { m.el.classList.add('in'); release(m, 'cancel'); unfold(m); m.at = 'on'; } }));
     // The page changes cloth as each section reaches the middle of the screen.
     const cloths = [...document.querySelectorAll<HTMLElement>('[data-cloth]')];
     if (cloths.length) {

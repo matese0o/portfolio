@@ -1,9 +1,9 @@
-export interface Shot { file: string; alt: string; caption: string; tall?: boolean }
+export interface Shot { file: string; alt: string; title: string; text: string; tall?: boolean }
 export interface Project {
   slug: string; name: string; short: string; kind: string; when: string; team: string;
   summary: string; about: string[]; mine: string[]; stack: string[];
   links: { label: string; href: string; live?: boolean }[]; shots: Shot[]; motif: string; swatch: string;
-  stepsTitle: string; steps: { title: string; text: string }[];
+  note?: string; stepsTitle: string; steps: { title: string; text: string }[];
 }
 
 export const projects: Project[] = [
@@ -46,17 +46,18 @@ export const projects: Project[] = [
     ],
     mine: [
       'Built the game loop, hazards, pickups, skins and altitude zones',
-      'Refactored the code around object-oriented design and covered it with JUnit tests',
+      'Refactored the code around object-oriented design and covered it with 61 JUnit tests',
       'Brought the desktop game to the browser with CheerpJ and deployed it',
       'Drew up the system documentation, UML diagrams, posters and sticker sheets',
     ],
     stack: ['Java', 'Swing', 'JUnit', 'CheerpJ'],
     links: [{ label: 'Play', href: 'https://goatscape.dcism.org', live: true }, { label: 'Code on GitHub', href: 'https://github.com/matese0o/Goatscape' }],
     shots: [
-      { file: 'goat-home', alt: 'Goatscape home screen with the goat skin picker and play button', caption: 'The home screen, with the skin picker.' },
-      { file: 'goat-howto', alt: 'Goatscape how to play screen listing the goal, controls, altitude zones, hazards and pickups', caption: 'How to play: the controls, hazards, pickups and altitude zones.' },
-      { file: 'goat-play', alt: 'Goatscape gameplay: a white goat on a rocky cliff dodging falling stones', caption: 'Warning signs mark where the next rock will land.' },
-      { file: 'goat-avalanche', alt: 'An avalanche crossing the snowfield with one safe gap', caption: 'An avalanche in the snowfields. There is always one safe gap.' },
+      { file: 'goat-home', alt: 'Goatscape home screen with the goat skin picker and play button', title: 'Home screen', text: 'Pick one of eight goat skins, check your best climb and start. Each skin unlocks by reaching a goal in the game.' },
+      { file: 'goat-howto', alt: 'Goatscape how to play screen listing the goal, controls, altitude zones, hazards and pickups', title: 'How to play', text: 'One page covers the controls, the four altitude zones, every hazard and every pickup.' },
+      { file: 'goat-play', alt: 'Goatscape gameplay: a white goat on a rocky cliff dodging falling stones', title: 'The climb', text: 'Warning signs mark where the next rock will land. The panel in the corner tracks score, altitude, hearts and dash.' },
+      { file: 'goat-roar', alt: 'Goatscape red cliffs with the message The mountain roars, brace yourself', title: 'Mountain Rage', text: 'A meter fills as you climb. When it is full, the mountain roars and throws rocks from every side.' },
+      { file: 'goat-avalanche', alt: 'An avalanche crossing the snowfield with one safe gap', title: 'Avalanche', text: 'In the snowfields a wall of snow crosses the whole cliff. There is always one safe gap to find.' },
     ],
   },
   {
@@ -83,9 +84,11 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Vite', 'Vitest'],
     links: [{ label: 'Open', href: 'https://osmosissss.github.io/CPU-Simulator/', live: true }, { label: 'Code on GitHub', href: 'https://github.com/OSmosissss/CPU-Simulator' }],
     shots: [
-      { file: 'os-gantt', alt: 'OSmosis Gantt chart and results table for Shortest Remaining Time First', caption: 'Shortest Remaining Time First, with its results.' },
-      { file: 'os-tour', alt: 'The guided tour highlighting the Gantt chart', caption: 'The guided tour, stopping at the Gantt chart.' },
-      { file: 'os-validation', alt: 'Invalid fields marked in red with messages explaining the fix', caption: 'Invalid input says what to fix.' },
+      { file: 'os-gantt', alt: 'OSmosis Gantt chart and results table for Shortest Remaining Time First', title: 'Gantt chart and results', text: 'Playback steps through the schedule block by block. The table below shows each process’s times, with the averages worked out in full.' },
+      { file: 'os-setup', alt: 'OSmosis setup panel with five processes and the algorithm menu', title: 'Setting up a run', text: 'Type processes in, load a sample or randomise them, then choose an algorithm. A short note explains how each one behaves.' },
+      { file: 'os-compare', alt: 'OSmosis table comparing the average times of each scheduling algorithm', title: 'Comparing algorithms', text: 'The same input runs through every algorithm at once, and the lowest average waiting time is highlighted.' },
+      { file: 'os-tour', alt: 'The OSmosis guided tour highlighting the Gantt chart', title: 'Guided tour', text: 'Twelve short steps introduce the page to someone seeing it for the first time.' },
+      { file: 'os-validation', alt: 'OSmosis marking empty fields in red with messages explaining the fix', title: 'Clear error messages', text: 'Each problem is named, marked in red in the table and explained, so it is easy to fix.' },
     ],
   },
   {
@@ -99,6 +102,7 @@ export const projects: Project[] = [
       { title: 'Climb', text: 'Recorded scores count towards the leaderboard.' },
     ],
     summary: 'A mobile quiz app for revising by course and module, with instant feedback and a leaderboard.',
+    note: 'Screens show sample courses and names.',
     about: [
       'OffCourse lets students pick a course and module, answer against a timer, and see straight away whether they were right. Scores feed a leaderboard, and a practice mode leaves them out.',
       'Admins manage courses, modules and questions from inside the app.',
@@ -112,9 +116,10 @@ export const projects: Project[] = [
     stack: ['Flutter', 'Dart', 'Firebase'],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/moniecat/OffCourse' }],
     shots: [
-      { file: 'off-quiz', alt: 'OffCourse quiz page with one answer selected', caption: 'The Quiz Page, mid-question.', tall: true },
-      { file: 'off-answer', alt: 'OffCourse quiz page showing which answer was correct', caption: 'Feedback arrives as soon as you check.', tall: true },
-      { file: 'off-start', alt: 'OffCourse opening screen in yellow with its logo', caption: 'The opening screen.', tall: true },
+      { file: 'off-home', alt: 'OffCourse home screen with three courses and a list of modules', title: 'Home', text: 'Choose a course, then a module.', tall: true },
+      { file: 'off-quiz', alt: 'OffCourse quiz page with one answer selected', title: 'Quiz Page', text: 'One question at a time, with a timer and a progress bar.', tall: true },
+      { file: 'off-answer', alt: 'OffCourse quiz page showing which answer was correct', title: 'Feedback', text: 'The right answer shows as soon as you check.', tall: true },
+      { file: 'off-leaderboard', alt: 'OffCourse leaderboard with a podium for the top three students', title: 'Leaderboard', text: 'The top ten scores for each module. Faster times break a tie.', tall: true },
     ],
   },
   {
@@ -128,6 +133,7 @@ export const projects: Project[] = [
       { title: 'Claim', text: 'The order is marked as claimed at pick-up.' },
     ],
     summary: 'Keeps a laundry shop’s orders, payments and pick-ups in one place.',
+    note: 'Customers, orders and figures shown are samples.',
     about: [
       'WashTrack follows each order from drop-off to claim. Staff can filter by status, payment or handler, look up customers and keep supply counts up to date.',
       'Access depends on the role: only admins and analysts can open analytics, and only admins can manage employee accounts.',
@@ -140,9 +146,11 @@ export const projects: Project[] = [
     stack: ['Svelte', 'Inertia', 'Laravel', 'MySQL'],
     links: [], // Repo is private. Once public: { label: 'Code on GitHub', href: 'https://github.com/matese0o/WashTrack' }
     shots: [
-      { file: 'wash-orders', alt: 'WashTrack orders table with filters and sample customers', caption: 'Orders, filtered by status, claim, payment or handler. Sample data.' },
-      { file: 'wash-analytics', alt: 'WashTrack analytics page with sales and order totals', caption: 'The analytics page I designed, shown with sample figures.' },
-      { file: 'wash-home', alt: 'WashTrack home page with three open washing machines', caption: 'The home page.' },
+      { file: 'wash-orders', alt: 'WashTrack orders table with filters and sample customers', title: 'Orders', text: 'Every order in one table, with its status, balance, due date and whether it has been claimed. Filters narrow it by status, claim, payment or handler.' },
+      { file: 'wash-view', alt: 'WashTrack page for one order showing its status, total and remaining balance', title: 'One order', text: 'Staff open an order to see its service, load and balance, and to change its status.' },
+      { file: 'wash-analytics', alt: 'WashTrack analytics page with sales and order totals', title: 'Analytics', text: 'Sales, collections and unpaid balances at a glance. Shown with sample figures.' },
+      { file: 'wash-supplies', alt: 'WashTrack supplies table with quantities and edit buttons', title: 'Supplies', text: 'Detergent, bleach and bags, each with a count that staff can update.' },
+      { file: 'wash-home', alt: 'WashTrack home page with three open washing machines', title: 'Home page', text: 'Three washing machines set the tone before the tables begin.' },
     ],
   },
   {
@@ -156,6 +164,7 @@ export const projects: Project[] = [
       { title: 'People', text: 'Separate access for owners, admins and employees.' },
     ],
     summary: 'Stock, categories and invoices for a business that sells therapy equipment.',
+    note: 'Products and figures shown are samples.',
     about: [
       'J2E Healthcare Trading supplies physical and occupational therapy equipment. This system gives its team one place to look after products, categories, clients and invoices, with separate access for owners, admins and employees.',
     ],
@@ -167,9 +176,9 @@ export const projects: Project[] = [
     stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/matese0o/J2E-Healthcare-Trading' }],
     shots: [
-      { file: 'j2e-inventory', alt: 'J2E inventory table listing therapy equipment', caption: 'The inventory table. Sample data.' },
-      { file: 'j2e-product', alt: 'J2E form for adding a product with an image upload', caption: 'Adding a product.' },
-      { file: 'j2e-invoice', alt: 'J2E invoice list with draft, partial and paid statuses', caption: 'Invoices by status. Sample data.' },
+      { file: 'j2e-inventory', alt: 'J2E inventory table listing therapy equipment', title: 'Inventory', text: 'Each product with its photo, SKU, quantity, price and category.' },
+      { file: 'j2e-product', alt: 'J2E form for adding a product with an image upload', title: 'Adding a product', text: 'One of the forms I built. Required fields are marked, and the photo sits beside the details.' },
+      { file: 'j2e-home', alt: 'J2E home page with totals for products, sales and pending invoices', title: 'Home page', text: 'Total products, the day’s sales and pending invoices, visible right after signing in.' },
     ],
   },
   {
@@ -182,7 +191,7 @@ export const projects: Project[] = [
       { title: 'Organise', text: 'Main and sub categories keep the menu tidy.' },
       { title: 'Control', text: 'Each role gets only the access it needs.' },
     ],
-    summary: 'A website for a Cebu bakery, with a menu its staff can update themselves.',
+    summary: 'A website for a Metro Cebu bakery, with a menu its staff can update themselves.',
     about: [
       'LK Bakery had no website, so customers kept asking what was on the menu. We interviewed the bakery, then designed a site around its answers: a menu to browse, and a dashboard where staff add, edit and hide items.',
     ],
@@ -193,9 +202,9 @@ export const projects: Project[] = [
     stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/matese0o/LK-Bakery' }],
     shots: [
-      { file: 'lk-home', alt: 'LK Bakery home page with a strawberry croissant and iced coffee', caption: 'The home page.' },
-      { file: 'lk-manage', alt: 'LK Bakery admin screen for managing menu items', caption: 'Staff manage the menu here.' },
-      { file: 'lk-menu', alt: 'LK Bakery menu page with breads and pastries', caption: 'The menu, by category.' },
+      { file: 'lk-manage', alt: 'LK Bakery admin screen for managing menu items', title: 'Managing the menu', text: 'Staff add, edit or hide each item from here, and customers see the change on the menu.' },
+      { file: 'lk-home', alt: 'LK Bakery home page with a strawberry croissant and iced coffee', title: 'Home page', text: 'A first look at the bakery, with one clear step to the menu.' },
+      { file: 'lk-menu', alt: 'LK Bakery menu page with pastries and coffee', title: 'The menu', text: 'Breads, pastries and drinks grouped by category. Hovering over an item shows its description and price.' },
     ],
   },
 ];

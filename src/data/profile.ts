@@ -6,6 +6,7 @@ export const profile = {
     { label: 'GitHub', href: 'https://github.com/matese0o' },
     { label: 'Credly', href: 'https://www.credly.com/users/erina-kyla-mates' },
   ],
+  credly: 'https://www.credly.com/users/erina-kyla-mates',
 };
 export interface Certificate {
   slug: string; short: string; name: string; issuer: string; when: string; credly: string;
