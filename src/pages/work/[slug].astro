@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Stitch from '../../components/Stitch.astro';
 import Shot from '../../components/Shot.astro';
+import Icon from '../../components/Icon.astro';
 import Ext from '../../components/Ext.astro';
 import Rail from '../../components/Rail.astro';
 import Lightbox from '../../components/Lightbox.astro';
@@ -30,7 +31,9 @@ const [lead, ...more] = p.shots;
       <div><dt>When</dt><dd>{p.when}</dd></div>
       <div><dt>Who</dt><dd>{p.team}</dd></div>
       <div><dt>Built with</dt><dd>{p.stack.join(', ')}</dd></div>
-      {p.links.length > 0 && <div><dt>Links</dt>{p.links.map((l) => <dd><Ext href={l.href}>{l.live ? `${l.label} ${p.name}` : l.label}</Ext>{l.live && <span class="live">Live</span>}</dd>)}</div>}
+      {p.links.length > 0 && <div class="fact-links"><dt>Links</dt>{p.links.map((l) => l.live
+        ? <dd><Ext class="visit visit-live" href={l.href}><span><strong>{l.label} {p.name}</strong><span class="visit-note">Live now at {new URL(l.href).hostname}</span></span></Ext></dd>
+        : <dd><Ext class="visit" href={l.href}><Icon name="GitHub" /><strong>{l.label}</strong></Ext></dd>)}</div>}
     </dl>
     <section class="case-lead">
       {p.slug === 'prova' && <ProvaSketch />}
