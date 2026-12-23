@@ -32,24 +32,24 @@ const [lead, ...more] = p.shots;
       <div><dt>What</dt><dd>{p.kind}</dd></div>
       <div><dt>When</dt><dd>{p.when}</dd></div>
       <div><dt>Who</dt><dd>{p.team}</dd></div>
-      <div><dt>Built with</dt><dd>{p.stack.join(', ')}</dd></div>
+      <div><dt>Built with</dt><dd class="stack">{p.stack.map((t) => <span>{t}</span>)}</dd></div>
     </dl>
     <section class="case-lead">
       {p.slug === 'prova' && <ProvaSketch />}
       {lead?.tall
         ? <div class="phones">{p.shots.map((s) => <figure><div class="phone"><Shot file={s.file} alt={s.alt} zoom={`${s.title}. ${s.text}`} sizes="(max-width: 700px) 44vw, 270px" eager /></div><figcaption><h3>{s.title}</h3><p>{s.text}</p></figcaption></figure>)}</div>
-        : lead && <figure style={`--vt:shot-${p.slug}`}><div class="window"><Shot file={lead.file} alt={lead.alt} zoom={`${lead.title}. ${lead.text}`} sizes="(max-width: 1240px) 92vw, 1160px" eager /></div><figcaption><h2>{lead.title}</h2><p>{lead.text}</p></figcaption></figure>}
+        : lead && <figure style={`--vt:shot-${p.slug}`}><div class="window"><Shot file={lead.file} alt={lead.alt} zoom={`${lead.title}. ${lead.text}`} sizes="(max-width: 1240px) 92vw, 1160px" eager /></div><figcaption><div><h2>{lead.title}</h2><p>{lead.text}</p></div>{lead.points && <ul class="crosses">{lead.points.map((t) => <li>{t}</li>)}</ul>}</figcaption></figure>}
       {p.note && <p class="shot-note">{p.note}</p>}
     </section>
     <section class="case-text">
       <div><h2>The project</h2>{p.about.map((t) => <p>{t}</p>)}{p.slug === 'prova' && <p class="note">The thesis is still under way, so this page is only an introduction.</p>}</div>
-      <div><h2>What I did</h2><ul class="crosses">{p.mine.map((t) => <li>{t}</li>)}</ul></div>
+      <div class="mine"><h2>{p.slug === 'prova' ? 'What I’m doing' : 'What I did'}</h2><ul class="crosses">{p.mine.map((t) => <li>{t}</li>)}</ul></div>
     </section>
     <section class="steps">
       <h2>{p.stepsTitle}</h2>
       <ol style={`--n:${p.steps.length}`}>{p.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
     </section>
-    {!lead?.tall && more.length > 0 && <section class="case-more"><h2>A closer look</h2>{more.map((s) => <figure><div class={`mat sw-${p.swatch}`}><div class="window"><Shot file={s.file} alt={s.alt} zoom={`${s.title}. ${s.text}`} sizes="(max-width: 900px) 88vw, 760px" /></div></div><figcaption><h3>{s.title}</h3><p>{s.text}</p></figcaption></figure>)}</section>}
+    {!lead?.tall && more.length > 0 && <section class="case-more"><h2>A closer look</h2>{more.map((s) => <figure><div class={`mat sw-${p.swatch}`}><div class="window"><Shot file={s.file} alt={s.alt} zoom={`${s.title}. ${s.text}`} sizes="(max-width: 900px) 88vw, 860px" /></div></div><figcaption><h3>{s.title}</h3><p>{s.text}</p>{s.points && <ul class="crosses">{s.points.map((t) => <li>{t}</li>)}</ul>}</figcaption></figure>)}</section>}
     <a class={`case-next sw-${next.swatch}`} href={`/work/${next.slug}/`}><span>Next project</span><strong>{next.name}</strong><Stitch name={next.motif} /></a>
   </article>
   <Lightbox />

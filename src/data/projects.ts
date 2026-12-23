@@ -1,4 +1,4 @@
-export interface Shot { file: string; alt: string; title: string; text: string; tall?: boolean }
+export interface Shot { file: string; alt: string; title: string; text: string; points?: string[]; tall?: boolean }
 export interface Project {
   slug: string; name: string; short: string; kind: string; when: string; team: string;
   summary: string; about: string[]; mine: string[]; stack: string[];
@@ -53,11 +53,11 @@ export const projects: Project[] = [
     stack: ['Java', 'Swing', 'JUnit', 'CheerpJ'],
     links: [{ label: 'Play', href: 'https://goatscape.dcism.org', live: true }, { label: 'Code on GitHub', href: 'https://github.com/matese0o/Goatscape' }],
     shots: [
-      { file: 'goat-home', alt: 'Goatscape home screen with the goat skin picker and play button', title: 'Home screen', text: 'Pick one of eight goat skins, check your best climb and start. Each skin unlocks by reaching a goal in the game.' },
-      { file: 'goat-howto', alt: 'Goatscape how to play screen listing the goal, controls, altitude zones, hazards and pickups', title: 'How to play', text: 'One page covers the controls, the four altitude zones, every hazard and every pickup.' },
-      { file: 'goat-play', alt: 'Goatscape gameplay: a white goat on a rocky cliff dodging falling stones', title: 'The climb', text: 'Warning signs mark where the next rock will land. The panel in the corner tracks score, altitude, hearts and dash.' },
-      { file: 'goat-roar', alt: 'Goatscape red cliffs with the message The mountain roars, brace yourself', title: 'Mountain Rage', text: 'A meter fills as you climb. When it is full, the mountain roars and throws rocks from every side.' },
-      { file: 'goat-avalanche', alt: 'An avalanche crossing the snowfield with one safe gap', title: 'Avalanche', text: 'In the snowfields a wall of snow crosses the whole cliff. There is always one safe gap to find.' },
+      { file: 'goat-home', alt: 'Goatscape home screen with the goat skin picker and play button', title: 'Home screen', text: 'Pick one of eight goat skins, check your best climb and start. Each skin unlocks by reaching a goal in the game.', points: ['Eight skins, each unlocked by its own goal', 'Best score, best altitude and runs in view', 'Keyboard shortcuts for every main action'] },
+      { file: 'goat-howto', alt: 'Goatscape how to play screen listing the goal, controls, altitude zones, hazards and pickups', title: 'How to play', text: 'One page covers the controls, the four altitude zones, every hazard and every pickup.', points: ['Move with the arrow keys or WASD', 'Three hearts per run', 'Each hazard shown with its own icon'] },
+      { file: 'goat-play', alt: 'Goatscape gameplay: a white goat on a rocky cliff dodging falling stones', title: 'The climb', text: 'Warning signs mark where the next rock will land. The panel in the corner tracks score, altitude, hearts and dash.', points: ['Flashing signs give time to move', 'A dash cannot be hit', 'Near misses earn a CLUTCH bonus of 50 points'] },
+      { file: 'goat-roar', alt: 'Goatscape red cliffs with the message The mountain roars, brace yourself', title: 'Mountain Rage', text: 'A meter fills as you climb. When it is full, the mountain roars and throws rocks from every side.', points: ['Rocks fall from every side', 'A calm spell follows, with a shower of edelweiss'] },
+      { file: 'goat-avalanche', alt: 'An avalanche crossing the snowfield with one safe gap', title: 'Avalanche', text: 'In the snowfields a wall of snow crosses the whole cliff. There is always one safe gap to find.', points: ['Starts from 300 m', 'The gap is the only safe place to stand'] },
     ],
   },
   {
@@ -84,11 +84,11 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Vite', 'Vitest'],
     links: [{ label: 'Open', href: 'https://osmosissss.github.io/CPU-Simulator/', live: true }, { label: 'Code on GitHub', href: 'https://github.com/OSmosissss/CPU-Simulator' }],
     shots: [
-      { file: 'os-gantt', alt: 'OSmosis Gantt chart and results table for Shortest Remaining Time First', title: 'Gantt chart and results', text: 'Playback steps through the schedule block by block. The table below shows each process’s times, with the averages worked out in full.' },
-      { file: 'os-setup', alt: 'OSmosis setup panel with five processes and the algorithm menu', title: 'Setting up a run', text: 'Type processes in, load a sample or randomise them, then choose an algorithm. A short note explains how each one behaves.' },
-      { file: 'os-compare', alt: 'OSmosis table comparing the average times of each scheduling algorithm', title: 'Comparing algorithms', text: 'The same input runs through every algorithm at once, and the lowest average waiting time is highlighted.' },
-      { file: 'os-tour', alt: 'The OSmosis guided tour highlighting the Gantt chart', title: 'Guided tour', text: 'Twelve short steps introduce the page to someone seeing it for the first time.' },
-      { file: 'os-validation', alt: 'OSmosis marking empty fields in red with messages explaining the fix', title: 'Clear error messages', text: 'Each problem is named, marked in red in the table and explained, so it is easy to fix.' },
+      { file: 'os-gantt', alt: 'OSmosis Gantt chart and results table for Shortest Remaining Time First', title: 'Gantt chart and results', text: 'Playback steps through the schedule block by block. The table below shows each process’s times, with the averages worked out in full.', points: ['Play it, step through it or show it all', 'Idle time appears as a hatched block', 'Results save as CSV or print to PDF'] },
+      { file: 'os-setup', alt: 'OSmosis setup panel with five processes and the algorithm menu', title: 'Setting up a run', text: 'Type processes in, load a sample or randomise them, then choose an algorithm. A short note explains how each one behaves.', points: ['Up to ten processes', 'Eleven algorithms in one menu', 'Rows can be edited or removed at any time'] },
+      { file: 'os-compare', alt: 'OSmosis table comparing the average times of each scheduling algorithm', title: 'Comparing algorithms', text: 'The same input runs through every algorithm at once, and the lowest average waiting time is highlighted.', points: ['Average turnaround, waiting and response times', 'A small Gantt chart for each algorithm'] },
+      { file: 'os-tour', alt: 'The OSmosis guided tour highlighting the Gantt chart', title: 'Guided tour', text: 'Twelve short steps introduce the page to someone seeing it for the first time.', points: ['Highlights one part of the page at a time', 'Can be skipped, or opened again later'] },
+      { file: 'os-validation', alt: 'OSmosis marking empty fields in red with messages explaining the fix', title: 'Clear error messages', text: 'Each problem is named, marked in red in the table and explained, so it is easy to fix.', points: ['Lists every problem at once', 'States the range of numbers it accepts'] },
     ],
   },
   {
@@ -146,11 +146,12 @@ export const projects: Project[] = [
     stack: ['Svelte', 'Inertia', 'Laravel', 'MySQL'],
     links: [], // Repo is private. Once public: { label: 'Code on GitHub', href: 'https://github.com/matese0o/WashTrack' }
     shots: [
-      { file: 'wash-orders', alt: 'WashTrack orders table with filters and sample customers', title: 'Orders', text: 'Every order in one table, with its status, balance, due date and whether it has been claimed. Filters narrow it by status, claim, payment or handler.' },
-      { file: 'wash-view', alt: 'WashTrack page for one order showing its status, total and remaining balance', title: 'One order', text: 'Staff open an order to see its service, load and balance, and to change its status.' },
-      { file: 'wash-analytics', alt: 'WashTrack analytics page with sales and order totals', title: 'Analytics', text: 'Sales, collections and unpaid balances at a glance. Shown with sample figures.' },
-      { file: 'wash-supplies', alt: 'WashTrack supplies table with quantities and edit buttons', title: 'Supplies', text: 'Detergent, bleach and bags, each with a count that staff can update.' },
-      { file: 'wash-home', alt: 'WashTrack home page with three open washing machines', title: 'Home page', text: 'Three washing machines set the tone before the tables begin.' },
+      { file: 'wash-orders', alt: 'WashTrack orders table with filters and sample customers', title: 'Orders', text: 'Every order in one table, with its status, balance, due date and whether it has been claimed. Filters narrow it by status, claim, payment or handler.', points: ['Search by customer name or number', 'Four filters, with one button to reset them', 'Balance worked out from the total and what was paid'] },
+      { file: 'wash-view', alt: 'WashTrack page for one order showing its status, total and remaining balance', title: 'One order', text: 'Staff open an order to see its service, load and balance, and to change its status.', points: ['Status changes from one menu', 'Payment opens from the same page', 'Shows the due date and who handled it'] },
+      { file: 'wash-analytics', alt: 'WashTrack analytics page with sales and order totals', title: 'Analytics', text: 'Sales, collections and unpaid balances at a glance. Shown with sample figures.', points: ['Sales for today, this week and overall', 'Collected amounts beside pending ones', 'Orders counted by payment status'] },
+      { file: 'wash-status', alt: 'WashTrack analytics showing orders by service and by status', title: 'Services and status', text: 'Further down, the shop can see which service is most popular and how much work is still open.', points: ['Orders counted for each service', 'Pending, ongoing and completed shown as shares'] },
+      { file: 'wash-supplies', alt: 'WashTrack supplies table with quantities and edit buttons', title: 'Supplies', text: 'Detergent, bleach and bags, each with a count that staff can update.', points: ['Search by name', 'New stock is added to the current count'] },
+      { file: 'wash-home', alt: 'WashTrack home page with three open washing machines', title: 'Home page', text: 'Three washing machines set the tone before the tables begin.', points: ['One menu reaches every section'] },
     ],
   },
   {
@@ -176,9 +177,9 @@ export const projects: Project[] = [
     stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/matese0o/J2E-Healthcare-Trading' }],
     shots: [
-      { file: 'j2e-inventory', alt: 'J2E inventory table listing therapy equipment', title: 'Inventory', text: 'Each product with its photo, SKU, quantity, price and category.' },
-      { file: 'j2e-product', alt: 'J2E form for adding a product with an image upload', title: 'Adding a product', text: 'One of the forms I built. Required fields are marked, and the photo sits beside the details.' },
-      { file: 'j2e-home', alt: 'J2E home page with totals for products, sales and pending invoices', title: 'Home page', text: 'Total products, the day’s sales and pending invoices, visible right after signing in.' },
+      { file: 'j2e-inventory', alt: 'J2E inventory table listing therapy equipment', title: 'Inventory', text: 'Each product with its photo, SKU, quantity, price and category.', points: ['Search by product or category', 'Shortcuts to add products and manage categories'] },
+      { file: 'j2e-product', alt: 'J2E form for adding a product with an image upload', title: 'Adding a product', text: 'One of the forms I built. Required fields are marked, and the photo sits beside the details.', points: ['Covers name, SKU, description, quantity, price and category', 'Takes a PNG, JPG or GIF photo up to 5 MB'] },
+      { file: 'j2e-home', alt: 'J2E home page with totals for products, sales and pending invoices', title: 'Home page', text: 'Total products, the day’s sales and pending invoices, visible right after signing in.', points: ['One menu for inventory, categories, users and invoices'] },
     ],
   },
   {
@@ -202,9 +203,9 @@ export const projects: Project[] = [
     stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/matese0o/LK-Bakery' }],
     shots: [
-      { file: 'lk-manage', alt: 'LK Bakery admin screen for managing menu items', title: 'Managing the menu', text: 'Staff add, edit or hide each item from here, and customers see the change on the menu.' },
-      { file: 'lk-home', alt: 'LK Bakery home page with a strawberry croissant and iced coffee', title: 'Home page', text: 'A first look at the bakery, with one clear step to the menu.' },
-      { file: 'lk-menu', alt: 'LK Bakery menu page with pastries and coffee', title: 'The menu', text: 'Breads, pastries and drinks grouped by category. Hovering over an item shows its description and price.' },
+      { file: 'lk-manage', alt: 'LK Bakery admin screen for managing menu items', title: 'Managing the menu', text: 'Staff add, edit or hide each item from here, and customers see the change on the menu.', points: ['Each item shows whether it is available', 'Edit, hide or delete from the same card', 'Grouped by category, with a count'] },
+      { file: 'lk-home', alt: 'LK Bakery home page with a strawberry croissant and iced coffee', title: 'Home page', text: 'A first look at the bakery, with one clear step to the menu.', points: ['Menu, contact and about pages in one bar', 'Login and sign-up for customers'] },
+      { file: 'lk-menu', alt: 'LK Bakery menu page with pastries and coffee', title: 'The menu', text: 'Breads, pastries and drinks grouped by category. Hovering over an item shows its description and price.', points: ['Shows only what is available', 'Search filters the menu as you type', 'A side list jumps to each category'] },
     ],
   },
 ];

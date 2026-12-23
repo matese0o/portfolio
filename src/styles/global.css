@@ -295,18 +295,28 @@ dt { font: 1.5rem/1.2 var(--serif); margin-bottom: .2rem; }
   linear-gradient(45deg, transparent 42%, #a98a1f 42% 58%, transparent 58%) 1.75rem 50% / .7rem .7rem no-repeat, linear-gradient(-45deg, transparent 42%, #a98a1f 42% 58%, transparent 58%) 1.75rem 50% / .7rem .7rem no-repeat,
   linear-gradient(45deg, transparent 42%, #66713f 42% 58%, transparent 58%) 2.8rem 50% / .7rem .7rem no-repeat, linear-gradient(-45deg, transparent 42%, #66713f 42% 58%, transparent 58%) 2.8rem 50% / .7rem .7rem no-repeat; }
 .window .zoom img { box-shadow: none; }
-.shot-note { margin-top: 1.5rem; font-size: .925rem; color: #51324a; }
-.case-lead figcaption p, .case-more figcaption p { font-size: 1.05rem; line-height: 1.55; max-width: 44ch; color: var(--plum); }
-.case-lead > figure figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem clamp(1.5rem, 4vw, 3.5rem); align-items: baseline; }
-.case-lead > figure figcaption h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
-.case-lead > figure figcaption p { max-width: 62ch; }
+/* Says that a screenshot opens larger */
+.window { position: relative; }
+.window .zoom::after { content: 'Enlarge'; position: absolute; top: 0; right: 0; height: 1.7rem; padding: 0 .8rem; display: grid; align-items: center; font: 500 .9rem/1 var(--sans, inherit); color: var(--plum); text-decoration: underline; text-underline-offset: .2em; }
+.window .zoom:is(:hover, :focus-visible)::after { background: var(--plum); color: #fff; }
+.shot-note { margin-top: 1.5rem; font-size: 1rem; color: #51324a; }
+.case-lead figcaption p, .case-more figcaption p { font-size: 1.15rem; line-height: 1.55; max-width: 44ch; color: var(--plum); }
+.case-lead > figure figcaption { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.25rem clamp(2rem, 5vw, 5rem); align-items: start; margin-top: 2rem; }
+.case-lead > figure figcaption h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); margin-bottom: .5rem; }
 .phones h3 { font-size: 1.5rem; margin-bottom: .2rem; }
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .zoom img { width: 100%; box-shadow: var(--shadow); transition: outline-color .2s; }
 .zoom:hover img { outline: 3px solid #b8567c; }
 .case-text { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2.5rem, 6vw, 6rem); padding: clamp(3.5rem, 7vw, 6rem) var(--gut); max-width: 82rem; margin: auto; }
 .case-text h2, .covered h2, .parts h2, .steps h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 1.1rem; }
-.case-text p { max-width: 65ch; }
+.case-text p { max-width: 60ch; font-size: 1.15rem; line-height: 1.6; }
+.case-text > div:first-child:not(:only-child) > p:first-of-type { font-size: clamp(1.25rem, 1.7vw, 1.45rem); line-height: 1.5; }
+/* My part of the work, on its own sheet of paper */
+.mine { position: relative; align-self: start; padding: clamp(1.6rem, 3vw, 2.6rem); background: var(--card); box-shadow: var(--shadow); }
+.mine::before { content: ''; position: absolute; top: -.8rem; left: 50%; width: 6.5rem; height: 1.6rem; translate: -50% 0; rotate: -2deg; background: repeating-linear-gradient(90deg, #a99f38 0 5px, #c2b95a 5px 10px); opacity: .9; }
+.mine .crosses { font-size: 1.15rem; }
+.stack { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+.stack span { padding: .1rem .6rem; background: var(--card); border: 1.5px solid var(--plum); }
 .case-text p + p { margin-top: 1rem; }
 .note { color: var(--plum-soft); }
 .crosses li { position: relative; padding-left: 1.75rem; }
@@ -317,13 +327,15 @@ dt { font: 1.5rem/1.2 var(--serif); margin-bottom: .2rem; }
 .steps li { position: relative; padding: 1.75rem 1.5rem 0 0; border-top: 2px dashed #b8567c; }
 .steps li::before { content: ''; position: absolute; left: 0; top: -9px; width: 16px; height: 16px; background: linear-gradient(45deg, transparent 40%, #b8567c 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, #b8567c 40% 60%, transparent 60%), var(--card); }
 .steps h3 { font-size: 1.8rem; margin-bottom: .4rem; }
-.case-more { display: grid; gap: clamp(3rem, 6vw, 5.5rem); padding: clamp(3rem, 6vw, 5rem) var(--gut); max-width: 90rem; margin: auto; }
+.case-more { display: grid; gap: clamp(3rem, 6vw, 5.5rem); padding: clamp(3rem, 6vw, 5rem) var(--gut); max-width: 100rem; margin: auto; }
 .case-more > h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
-.case-more figure { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 4.5vw, 4.5rem); align-items: center; }
-.case-more figure:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
+.case-more figure { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 4.5vw, 4.5rem); align-items: center; }
+.case-more figure:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
 .case-more figure:nth-of-type(even) .mat { order: 2; }
 .case-more figcaption { margin: 0; }
-.case-more figcaption h3 { font-size: clamp(1.7rem, 2.6vw, 2.35rem); margin-bottom: .6rem; }
+.case-lead .crosses, .case-more .crosses { font-size: 1.05rem; color: var(--plum); }
+.case-more .crosses { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1.5px dashed rgb(67 32 60 / .4); }
+.case-more figcaption h3 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); margin-bottom: .6rem; }
 .mat { padding: clamp(1rem, 2.8vw, 2.4rem); background: var(--bg); }
 .case-next { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: clamp(2rem, 4vw, 3.5rem) var(--gut); background: var(--bg); color: var(--fg, var(--plum)); text-decoration: none; }
 .case-next strong { font-family: var(--serif); font-weight: 400; grid-row: 2; font-size: clamp(2.25rem, 6vw, 4.75rem); line-height: 1; letter-spacing: -.035em; }
