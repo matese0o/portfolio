@@ -1,0 +1,46 @@
+---
+// Transposition: one piece is cut out of the screenshot, leaves a hole in the field's colour,
+// and lands outside it as the page scrolls.
+import type { ImageMetadata } from 'astro';
+import Shot from './Shot.astro';
+import type { Shot as ShotData } from '../data/projects';
+interface Props { shot: ShotData; swatch: string }
+const { shot, swatch } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/cut/*.png', { eager: true });
+// size: the screenshot in px. at: where the piece was cut, [x, y, w, h] in px.
+// wide / tall: landed width as a share of the screenshot's width.
+const cuts: Record<string, { size: number[]; at: number[]; wide: number; tall: number; field?: string }> = {
+  croissant: { size: [1920, 709], at: [1177, 278, 502, 364], wide: 48, tall: 82 },
+  goat: { size: [1200, 760], at: [236, 624, 108.25, 76.25], wide: 42, tall: 62 },
+  washer: { size: [1920, 1200], at: [1230, 533, 380, 363], wide: 42, tall: 62, field: 'pink' },
+};
+const { size: [sw, sh], at: [x, y, w, h], field, ...cut } = cuts[shot.cut!];
+const piece = files[`../assets/cut/${shot.cut}.png`].default;
+const k = 100 / sw, H = sh * k, w0 = w * k, h0 = h * k, hx = x * k + w0 / 2, hy = y * k + h0 / 2;
+const n = (v: number) => +v.toFixed(2);
+const land = (width: number, cx: number, cy: (height: number) => number) => {
+  const height = (width * h) / w, mid = cy(height);
+  return {
+    height,
+    box: [`${n(cx - width / 2)}%`, `${n(((mid - height / 2) / H) * 100)}%`, `${width}%`, `${n(((hx - cx) / width) * 100)}%`, `${n(((hy - mid) / height) * 100)}%`, (w0 / width).toFixed(4)],
+  };
+};
+const wide = land(cut.wide, 132, () => H / 2);
+const tall = land(cut.tall, 50, (height) => H + 9 + height / 2);
+const names = ['l', 't', 'w', 'dx', 'dy', 's'];
+const vars = (box: string[], tag: string) => box.map((v, i) => `--${tag}${names[i]}:${v}`).join(';');
+const style = `${vars(wide.box, 'a')};${vars(tall.box, 'b')};--room:${n(tall.height + 13)}%`;
+const hole = `left:${n(x * k)}%;top:${n((y / sh) * 100)}%;width:${n(w0)}%;height:${n((h / sh) * 100)}%;-webkit-mask-image:url(${piece.src});mask-image:url(${piece.src})`;
+---
+<figure class={`tp sw-${field ?? swatch}`}>
+  <div class="tp-stage" style={style}>
+    <div class="window">
+      <div class="tp-pic">
+        <Shot file={shot.file} alt={shot.alt} zoom={`${shot.title}. ${shot.text}`} sizes="(max-width: 860px) 84vw, 860px" />
+        <span class="tp-hole" style={hole} />
+        <img class="tp-piece" src={piece.src} width={piece.width} height={piece.height} alt="" loading="lazy" />
+      </div>
+    </div>
+  </div>
+  <figcaption><div><h3>{shot.title}</h3><p>{shot.text}</p></div>{shot.points && <ul class="crosses">{shot.points.map((t) => <li>{t}</li>)}</ul>}</figcaption>
+</figure>

@@ -336,6 +336,16 @@ dt { font: 1.5rem/1.2 var(--serif); margin-bottom: .2rem; }
 .case-more .crosses { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1.5px dashed rgb(67 32 60 / .4); }
 .case-more figcaption h3 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); margin-bottom: .6rem; }
 .mat { padding: clamp(1rem, 2.8vw, 2.4rem); background: var(--bg); }
+/* Transposition: a piece cut out of its screenshot and set beside it */
+.case-more figure.tp.tp { grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 3vw, 2.75rem); padding: clamp(1.1rem, 4vw, 3.75rem); background: var(--bg); }
+.tp .window { width: 62%; box-shadow: none; }
+.tp-pic { position: relative; }
+.tp-pic .zoom::after { top: -1.7rem; }
+.tp-hole { position: absolute; background: var(--bg); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; pointer-events: none; }
+.tp-piece { position: absolute; left: var(--al); top: var(--at); width: var(--aw); max-width: none; height: auto; --dx: var(--adx); --dy: var(--ady); --s: var(--as); pointer-events: none; }
+.tp-piece[src*='goat'] { image-rendering: pixelated; }
+.tp figcaption { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.25rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.tp figcaption .crosses { margin: 0; padding: 0; border: 0; }
 .case-next { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: clamp(2rem, 4vw, 3.5rem) var(--gut); background: var(--bg); color: var(--fg, var(--plum)); text-decoration: none; }
 .case-next strong { font-family: var(--serif); font-weight: 400; grid-row: 2; font-size: clamp(2.25rem, 6vw, 4.75rem); line-height: 1; letter-spacing: -.035em; }
 .case-next .stitch { grid-row: 1 / 3; grid-column: 2; width: clamp(5rem, 10vw, 8.5rem); transition: scale .5s var(--out); }
@@ -467,6 +477,10 @@ main { overflow-x: clip; }
     /* The name is sewn once more as you reach the end */
     .sign svg { animation: sew linear both; animation-timeline: var(--seen); animation-range: entry 0% entry 100%; }
 
+    /* The cut piece lifts out of its screenshot, and goes back in on the way up */
+    .tp-stage { view-timeline: --lift block; --lifting: --lift; }
+    .tp-piece { animation: lift linear both; animation-timeline: var(--lifting); animation-range: cover 32% cover 58%; }
+    @keyframes lift { from { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } to { transform: translate(0, 0) scale(1); } }
     /* PROVA's three papers are dealt by the scroll. With room, the page holds still for it */
     .pin { overflow-x: clip; }
     .pin .slip.slip { opacity: 1; animation: hand-out linear both; animation-timeline: var(--seen); }
@@ -514,6 +528,10 @@ main { overflow-x: clip; }
   .cert-badge { justify-self: start; width: 13rem; }
   .case-more figure, .case-more figure:nth-of-type(even), .case-lead > figure figcaption { grid-template-columns: minmax(0, 1fr); }
   .case-more figure:nth-of-type(even) .mat { order: 0; }
+  .tp .window { width: 100%; }
+  .tp-stage { padding-bottom: var(--room); }
+  .tp-piece { left: var(--bl); top: var(--bt); width: var(--bw); --dx: var(--bdx); --dy: var(--bdy); --s: var(--bs); }
+  .tp figcaption { grid-template-columns: minmax(0, 1fr); }
   .parts ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {

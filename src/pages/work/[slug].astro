@@ -5,6 +5,7 @@ import Shot from '../../components/Shot.astro';
 import Icon from '../../components/Icon.astro';
 import Ext from '../../components/Ext.astro';
 import Rail from '../../components/Rail.astro';
+import Transpose from '../../components/Transpose.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import ProvaSketch from '../../components/ProvaSketch.astro';
 import { projects, type Project } from '../../data/projects';
@@ -49,7 +50,7 @@ const [lead, ...more] = p.shots;
       <h2>{p.stepsTitle}</h2>
       <ol style={`--n:${p.steps.length}`}>{p.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
     </section>
-    {!lead?.tall && more.length > 0 && <section class="case-more"><h2>A closer look</h2>{more.map((s) => <figure><div class={`mat sw-${p.swatch}`}><div class="window"><Shot file={s.file} alt={s.alt} zoom={`${s.title}. ${s.text}`} sizes="(max-width: 900px) 88vw, 860px" /></div></div><figcaption><h3>{s.title}</h3><p>{s.text}</p>{s.points && <ul class="crosses">{s.points.map((t) => <li>{t}</li>)}</ul>}</figcaption></figure>)}</section>}
+    {!lead?.tall && more.length > 0 && <section class="case-more"><h2>A closer look</h2>{more.map((s) => s.cut ? <Transpose shot={s} swatch={p.swatch} /> : <figure><div class={`mat sw-${p.swatch}`}><div class="window"><Shot file={s.file} alt={s.alt} zoom={`${s.title}. ${s.text}`} sizes="(max-width: 900px) 88vw, 860px" /></div></div><figcaption><h3>{s.title}</h3><p>{s.text}</p>{s.points && <ul class="crosses">{s.points.map((t) => <li>{t}</li>)}</ul>}</figcaption></figure>)}</section>}
     <a class={`case-next sw-${next.swatch}`} href={`/work/${next.slug}/`}><span>Next project</span><strong>{next.name}</strong><Stitch name={next.motif} /></a>
   </article>
   <Lightbox />

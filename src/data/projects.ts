@@ -1,4 +1,4 @@
-export interface Shot { file: string; alt: string; title: string; text: string; points?: string[]; tall?: boolean }
+export interface Shot { file: string; alt: string; title: string; text: string; points?: string[]; tall?: boolean; cut?: string }
 export interface Project {
   slug: string; name: string; short: string; kind: string; when: string; team: string;
   summary: string; about: string[]; mine: string[]; stack: string[];
@@ -56,7 +56,7 @@ export const projects: Project[] = [
       { file: 'goat-home', alt: 'Goatscape home screen with the goat skin picker and play button', title: 'Home screen', text: 'Pick one of eight goat skins, check your best climb and start. Each skin unlocks by reaching a goal in the game.', points: ['Eight skins, each unlocked by its own goal', 'Best score, best altitude and runs in view', 'Keyboard shortcuts for every main action'] },
       { file: 'goat-howto', alt: 'Goatscape how to play screen listing the goal, controls, altitude zones, hazards and pickups', title: 'How to play', text: 'One page covers the controls, the four altitude zones, every hazard and every pickup.', points: ['Move with the arrow keys or WASD', 'Three hearts per run', 'Each hazard shown with its own icon'] },
       { file: 'goat-play', alt: 'Goatscape gameplay: a white goat on a rocky cliff dodging falling stones', title: 'The climb', text: 'Warning signs mark where the next rock will land. The panel in the corner tracks score, altitude, hearts and dash.', points: ['Flashing signs give time to move', 'A dash cannot be hit', 'Near misses earn a CLUTCH bonus of 50 points'] },
-      { file: 'goat-roar', alt: 'Goatscape red cliffs with the message The mountain roars, brace yourself', title: 'Mountain Rage', text: 'A meter fills as you climb. When it is full, the mountain roars and throws rocks from every side.', points: ['Rocks fall from every side', 'A calm spell follows, with a shower of edelweiss'] },
+      { file: 'goat-roar', cut: 'goat', alt: 'Goatscape red cliffs with the message The mountain roars, brace yourself', title: 'Mountain Rage', text: 'A meter fills as you climb. When it is full, the mountain roars and throws rocks from every side.', points: ['Rocks fall from every side', 'A calm spell follows, with a shower of edelweiss'] },
       { file: 'goat-avalanche', alt: 'An avalanche crossing the snowfield with one safe gap', title: 'Avalanche', text: 'In the snowfields a wall of snow crosses the whole cliff. There is always one safe gap to find.', points: ['Starts from 300 m', 'The gap is the only safe place to stand'] },
     ],
   },
@@ -151,7 +151,7 @@ export const projects: Project[] = [
       { file: 'wash-analytics', alt: 'WashTrack analytics page with sales and order totals', title: 'Analytics', text: 'Sales, collections and unpaid balances at a glance. Shown with sample figures.', points: ['Sales for today, this week and overall', 'Collected amounts beside pending ones', 'Orders counted by payment status'] },
       { file: 'wash-status', alt: 'WashTrack analytics showing orders by service and by status', title: 'Services and status', text: 'Further down, the shop can see which service is most popular and how much work is still open.', points: ['Orders counted for each service', 'Pending, ongoing and completed shown as shares'] },
       { file: 'wash-supplies', alt: 'WashTrack supplies table with quantities and edit buttons', title: 'Supplies', text: 'Detergent, bleach and bags, each with a count that staff can update.', points: ['Search by name', 'New stock is added to the current count'] },
-      { file: 'wash-home', alt: 'WashTrack home page with three open washing machines', title: 'Home page', text: 'Three washing machines set the tone before the tables begin.', points: ['One menu reaches every section'] },
+      { file: 'wash-home', cut: 'washer', alt: 'WashTrack home page with three open washing machines', title: 'Home page', text: 'Three washing machines set the tone before the tables begin.', points: ['One menu reaches every section'] },
     ],
   },
   {
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     links: [{ label: 'Code on GitHub', href: 'https://github.com/matese0o/LK-Bakery' }],
     shots: [
       { file: 'lk-manage', alt: 'LK Bakery admin screen for managing menu items', title: 'Managing the menu', text: 'Staff add, edit or hide each item from here, and customers see the change on the menu.', points: ['Each item shows whether it is available', 'Edit, hide or delete from the same card', 'Grouped by category, with a count'] },
-      { file: 'lk-home', alt: 'LK Bakery home page with a strawberry croissant and iced coffee', title: 'Home page', text: 'A first look at the bakery, with one clear step to the menu.', points: ['Menu, contact and about pages in one bar', 'Login and sign-up for customers'] },
+      { file: 'lk-home', cut: 'croissant', alt: 'LK Bakery home page with a strawberry croissant and iced coffee', title: 'Home page', text: 'A first look at the bakery, with one clear step to the menu.', points: ['Menu, contact and about pages in one bar', 'Login and sign-up for customers'] },
       { file: 'lk-menu', alt: 'LK Bakery menu page with a search box, a list of categories and a sourdough loaf', title: 'The menu', text: 'Breads, pastries, drinks and boxes, grouped by category.', points: ['Search filters the menu as you type', 'A side list jumps to each category', 'Shows only what is available'] },
       { file: 'lk-boxes', alt: 'Three LK Bakery boxes of six, one showing its description and a price of 744 pesos', title: 'Item details', text: 'Hovering over an item shows its description and price, so the menu stays easy to scan.', points: ['Each box lists what a customer can choose', 'Prices come from the dashboard'] },
       { file: 'lk-categories', alt: 'LK Bakery admin screen for adding main and sub categories', title: 'Categories', text: 'The bakery sorts its own menu. Items sit in a main category, such as Food, and a sub category, such as Cookies.', points: ['Add, rename or remove a category', 'The customer menu follows the same order'] },
