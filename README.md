@@ -4,7 +4,7 @@ The portfolio of **Erina Mates**, a Computer Science student in Metro Cebu who b
 
 **[Visit the site](https://mateserina.vercel.app)**
 
-![The home page: the name Erina Mates in script lettering beside a small stitched portrait](public/og.jpg)
+![The home page: the name Erina Mates in script lettering beside a small portrait made of cubes](public/og.jpg)
 
 ## Projects on the site
 
@@ -22,14 +22,15 @@ Screenshots of WashTrack, J2E Healthcare, OffCourse and the LK Bakery dashboard 
 
 ## The design
 
-- **Cross-stitch and pixels.** The logo, icons and portrait are drawn as stitches in code. Each project and certificate has its own motif.
+- **Cross-stitch and pixels.** The logo and icons are drawn as stitches in code. Each project and certificate has its own motif.
+- **A portrait made of cubes.** It looks at the cursor, blinks and can be dragged all the way around.
 - **Movement that follows the scroll.** Sections change on the way down and again on the way back up.
 - **Transposition.** On some project pages, one piece lifts out of a screenshot and leaves its outline behind.
 - **Calmer when asked.** Visitors who choose reduced motion on their device see the finished page without the movement.
 
 ## How it is built
 
-A static site made with [Astro](https://astro.build), TypeScript and plain CSS. There is no UI framework or animation library: movement uses CSS scroll-driven animations, the Web Animations API and canvas. Vercel publishes each push to `main`.
+A static site made with [Astro](https://astro.build), TypeScript and plain CSS. There is no UI framework: movement uses CSS scroll-driven animations, the Web Animations API and canvas. [Three.js](https://threejs.org) draws the portrait and loads after the page. Vercel publishes each push to `main`.
 
 ### Run it locally
 
@@ -55,7 +56,7 @@ npm run preview  # serves the finished site
 | Colours and layout | `src/styles/global.css` |
 | Logo | `src/components/Logo.astro`, small icon in `public/matese-icon.svg` |
 | Cross-stitch motifs | `src/data/motifs.ts` |
-| Portrait | `src/components/Portrait.astro` |
+| Portrait | `src/scripts/portrait.ts` for the figure, `src/components/Portrait.astro` for turning it, colours in `src/data/portrait.json` |
 | Scroll movement | `src/components/Reveal.astro`, `src/components/Thread.astro` |
 | Transposition | `src/components/Transpose.astro`, with cut-outs in `src/assets/cut/` |
 | Change between pages | `src/components/Curtain.astro` |

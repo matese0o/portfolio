@@ -47,7 +47,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <main id="main"><slot /></main>
     <footer class="contact" id="contact">
       <h2>Let’s work together</h2>
-      <p class="contact-line">I’m open to internships, first roles and graduate studies.</p>
+      <p class="contact-line">I’m open to internships, first roles, and graduate studies.</p>
       <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
       <ul class="contact-links">
         {profile.links.map((l) => <li><Ext href={l.href}><Icon name={l.label} />{l.label === 'Credly' ? <span class="sr">Credly</span> : l.label}</Ext></li>)}

@@ -126,9 +126,15 @@ p { text-wrap: pretty; }
 .hero .textlink { background: var(--card); padding: .6rem 1rem; box-shadow: var(--shadow); }
 .frame { position: relative; width: clamp(14rem, 23vw, 20rem); padding: .9rem; background: var(--card); box-shadow: var(--shadow); rotate: 2deg; }
 .frame::before { content: ''; position: absolute; z-index: 1; top: -.8rem; left: 50%; width: 6.5rem; height: 1.6rem; translate: -50%; rotate: -4deg; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .35) 0 6px, transparent 6px 12px), var(--olive); opacity: .9; }
-.portrait { position: relative; aspect-ratio: 110 / 131; background: var(--pink); overflow: hidden; }
-.portrait::after { content: ''; position: absolute; inset: .45rem; border: 1.5px dashed rgb(67 32 60 / .5); pointer-events: none; }
-.portrait canvas { width: 100%; height: 100%; translate: 0 3%; }
+.portrait { display: block; position: relative; width: 100%; aspect-ratio: 56 / 66; padding: 0; border: 0; border-radius: 0; background: var(--pink); overflow: hidden; }
+.portrait img, .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s; }
+.portrait canvas { opacity: 0; }
+.portrait.is-ready { cursor: grab; touch-action: pan-y; user-select: none; }
+.portrait.is-ready:active { cursor: grabbing; }
+.portrait.is-ready canvas { opacity: 1; }
+.portrait.is-ready img { opacity: 0; }
+.portrait-hint { display: block; width: 2.9rem; margin: .7rem auto -.1rem; fill: none; stroke: var(--plum); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.is-ready + .portrait-hint { visibility: visible; }
 
 /* The sentence that assembles from pixels */
 @property --fill { syntax: '<percentage>'; inherits: false; initial-value: 120%; }
@@ -515,6 +521,7 @@ main { overflow-x: clip; }
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
+  .frame, .hero-copy { animation: none; }
   .frame { justify-self: center; }
   .polaroid { width: min(100%, 18rem); justify-self: center; }
   .page-head { grid-template-columns: 1fr; }

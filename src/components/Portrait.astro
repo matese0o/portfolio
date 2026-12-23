@@ -1,75 +1,60 @@
 ---
-import data from '../data/portrait.json';
+// A character made of cubes. It looks at the cursor, blinks, and can be dragged all the way around.
+// The still picture shows first, and stays for visitors who prefer less motion.
+import { Image } from 'astro:assets';
+import still from '../assets/portrait.png';
 ---
-<div class="portrait" data-portrait>
-  <canvas width="960" height="1143" role="img" aria-label="Cross-stitch portrait of Erina, smiling, with long dark hair and glasses"></canvas>
-  <script type="application/json" set:html={JSON.stringify(data)} />
-</div>
+<button class="portrait" type="button" data-portrait aria-label="Turn the character around">
+  <Image src={still} alt="Character of Erina made of small cubes: long dark hair, glasses, a black blazer and a smile" width={640} loading="eager" />
+  <canvas aria-hidden="true"></canvas>
+</button>
+<svg class="portrait-hint" viewBox="0 0 48 24" aria-hidden="true"><path d="M17 17.6C8.6 16.8 3 14.4 3 11.4 3 7.3 12.4 4 24 4s21 3.300 21 7.400c0 3.200-6.200 5.700-15 6.300" /><path d="M34.500 13.200 29.600 17.800l5.300 4.200" /></svg>
 <script>
-  const root = document.querySelector<HTMLElement>('[data-portrait]');
-  if (root) {
-    const { w: W, h: H, p, r } = JSON.parse(root.querySelector('script')!.textContent!);
-    const canvas = root.querySelector('canvas')!, ctx = canvas.getContext('2d')!;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    // Threads grouped by colour: x, y, depth. The face sits nearest the viewer,
-    // so it moves furthest and the head appears to turn.
-    const threads: number[][][] = p.map(() => []);
-    r.forEach((row: string, y: number) => [...row].forEach((c, x) => {
-      if (c === '.') return;
-      const dx = (x - 58) / 27, dy = (y - 42) / 35;
-      threads[c.charCodeAt(0) - 97].push([x, y, .22 + Math.max(0, 1 - dx * dx - dy * dy)]);
-    }));
-    let scale = 1, sewn = calm.matches ? 1 : 0, began = 0, frame = 0, visible = true;
-    let tx = 0, ty = 0, cx = 0, cy = 0, mx = -99, my = -99, lift = 0, want = 0;
-
-    const fit = () => {
-      const width = root.clientWidth * Math.min(devicePixelRatio, 2);
-      canvas.width = width; canvas.height = width * H / W; scale = width / W; wake();
-    };
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.lineCap = 'round'; ctx.lineWidth = scale * .4;
-      const edge = sewn * (H + 14);
-      threads.forEach((list, i) => {
-        const cloth = new Path2D(), cross = new Path2D();
-        for (const [x, y, depth] of list) {
-          if (y + (x * 7 + y * 3) % 11 > edge) continue;
-          let X = x + cx * depth * 2.1, Y = y + cy * depth * 1.5;
-          if (lift > .01) {
-            const ax = x - mx, ay = y - my, q = ax * ax + ay * ay;
-            if (q < 81) { const f = lift * (1 - q / 81) * .22; X += ax * f; Y += ay * f; }
-          }
-          X *= scale; Y *= scale;
-          cloth.rect(X, Y, scale * 1.06, scale * 1.06);
-          const a = scale * .14, b = scale * .86;
-          cross.moveTo(X + a, Y + a); cross.lineTo(X + b, Y + b);
-          cross.moveTo(X + b, Y + a); cross.lineTo(X + a, Y + b);
-        }
-        ctx.fillStyle = ctx.strokeStyle = p[i];
-        ctx.globalAlpha = .62; ctx.fill(cloth);
-        ctx.globalAlpha = 1; ctx.stroke(cross);
-      });
-    };
-    const tick = (now: number) => {
+  const root = document.querySelector<HTMLButtonElement>('[data-portrait]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FULL = Math.PI * 2;
+  const start = async () => {
+    const canvas = root!.querySelector('canvas')!;
+    const model = await import('../scripts/portrait').then((m) => m.build(canvas)).catch(() => null);
+    if (!model) return;
+    let tx = 0, ty = 0, x = 0, y = 0, turn = 0, goal = 0, speed = 0, held = false, moved = 0, last = 0, frame = 0, seen = true, shut = false, home = 0;
+    const wake = () => { if (!frame && seen) frame = requestAnimationFrame(tick); };
+    // Once let go, it drifts on, then faces the front again by the shortest way
+    const settle = () => { clearTimeout(home); home = window.setTimeout(() => { goal = Math.round(turn / FULL) * FULL; speed = 0; wake(); }, 2600); };
+    const tick = () => {
       frame = 0;
-      if (sewn < 1) { began ||= now; const t = Math.min(1, (now - began) / 1700); sewn = 1 - (1 - t) ** 3; }
-      cx += (tx - cx) * .09; cy += (ty - cy) * .09; lift += (want - lift) * .12;
-      draw();
-      if (sewn < 1 || Math.abs(tx - cx) + Math.abs(ty - cy) + Math.abs(want - lift) > .004) wake();
+      x += (tx - x) * .09; y += (ty - y) * .09;
+      if (!held && Math.abs(speed) > .0008) { goal += speed; speed *= .95; }
+      turn += (goal - turn) * (held ? .45 : .075);
+      model.draw(turn, x, y, shut);
+      if (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(goal - turn) + Math.abs(speed) > .003) wake();
     };
-    function wake() { if (!frame && visible) frame = requestAnimationFrame(tick); }
+    const spin = (by: number) => { goal += by; speed = 0; settle(); wake(); };
+    new ResizeObserver(() => { model.size(); model.draw(turn, x, y, shut); }).observe(canvas);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(canvas);
+    root!.classList.add('is-ready');
+    spin(FULL);
 
+    root!.addEventListener('pointerdown', (e) => { held = true; moved = 0; last = e.clientX; speed = 0; goal = turn; clearTimeout(home); root!.setPointerCapture(e.pointerId); });
+    root!.addEventListener('pointermove', (e) => { if (!held) return; const d = e.clientX - last; last = e.clientX; moved += Math.abs(d); speed = d * .012; goal += speed; wake(); });
+    const drop = () => { if (held) { held = false; settle(); wake(); } };
+    root!.addEventListener('pointerup', drop); root!.addEventListener('pointercancel', drop);
+    root!.addEventListener('click', () => { if (moved < 6) spin(FULL); });
+    root!.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); spin(d * Math.PI / 4); } });
     addEventListener('pointermove', (e) => {
-      if (calm.matches) return;
-      const b = root.getBoundingClientRect();
+      if (held || e.pointerType === 'touch') return;
+      const b = root!.getBoundingClientRect();
       tx = Math.max(-1, Math.min(1, (e.clientX - b.left - b.width / 2) / (innerWidth * .45)));
       ty = Math.max(-1, Math.min(1, (e.clientY - b.top - b.height * .4) / (innerHeight * .5)));
-      mx = (e.clientX - b.left) / b.width * W; my = (e.clientY - b.top) / b.height * H;
-      want = mx > 0 && mx < W && my > 0 && my < H ? 1 : 0;
       wake();
     }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { tx = ty = want = 0; wake(); });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(root);
-    new ResizeObserver(fit).observe(root);
+    document.documentElement.addEventListener('pointerleave', () => { tx = ty = 0; wake(); });
+    const blink = () => setTimeout(() => { shut = true; wake(); setTimeout(() => { shut = false; wake(); }, 150); blink(); }, 2800 + Math.random() * 2600);
+    blink();
+  };
+  // The page text comes first: the 3D part loads once the browser is free
+  if (root && !calm) {
+    const later = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 600));
+    if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
   }
 </script>
