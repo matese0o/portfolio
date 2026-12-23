@@ -4,7 +4,11 @@ The portfolio of **Erina Mates**, a Computer Science student in Metro Cebu who b
 
 **[Visit the site](https://mateserina.vercel.app)**
 
-![The home page: the name Erina Mates in script lettering beside a small portrait made of cubes](public/og.jpg)
+[![The home page: the name Erina Mates in script lettering, a short introduction, and a portrait made of small cubes](docs/home.jpg)](https://mateserina.vercel.app)
+
+| The directory | A cut-out on the LK Bakery page |
+| --- | --- |
+| ![Two rows of tiles for projects and certificates, each with its own cross-stitch icon](docs/directory.jpg) | ![A croissant lifted out of a website screenshot, leaving its outline behind](docs/cutout.jpg) |
 
 ## Projects on the site
 
