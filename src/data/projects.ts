@@ -193,11 +193,15 @@ export const projects: Project[] = [
       { title: 'Control', text: 'Each role gets only the access it needs.' },
     ],
     summary: 'A website for a Metro Cebu bakery, with a menu its staff can update themselves.',
+    note: 'Dashboard figures are samples.',
     about: [
       'LK Bakery had no website, so customers kept asking what was on the menu. We interviewed the bakery, then designed a site around its answers: a menu to browse, and a dashboard where staff add, edit and hide items.',
+      'The owner wanted people to know what goes into the pastries and the story behind them, so the site has an About page as well as the menu. The Contact page has a map, opening hours and a message form, plus the review section the bakery suggested.',
+      'Orders already came in through walk-ins, messages and Grab. We left online payment out on purpose and focused on what was missing: clear, current information.',
+      'Passwords are stored hashed, dashboard pages open only to admins, and a session ends after 30 minutes without activity.',
     ],
     mine: [
-      'Co-built the responsive customer site and the menu dashboard in a team of four',
+      'Co-built the customer site and the menu dashboard in a team of four',
       'Worked from a client interview, through wireframes, to a finished site',
     ],
     stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],
@@ -206,6 +210,8 @@ export const projects: Project[] = [
       { file: 'lk-manage', alt: 'LK Bakery admin screen for managing menu items', title: 'Managing the menu', text: 'Staff add, edit or hide each item from here, and customers see the change on the menu.', points: ['Each item shows whether it is available', 'Edit, hide or delete from the same card', 'Grouped by category, with a count'] },
       { file: 'lk-home', alt: 'LK Bakery home page with a strawberry croissant and iced coffee', title: 'Home page', text: 'A first look at the bakery, with one clear step to the menu.', points: ['Menu, contact and about pages in one bar', 'Login and sign-up for customers'] },
       { file: 'lk-menu', alt: 'LK Bakery menu page with pastries and coffee', title: 'The menu', text: 'Breads, pastries and drinks grouped by category. Hovering over an item shows its description and price.', points: ['Shows only what is available', 'Search filters the menu as you type', 'A side list jumps to each category'] },
+      { file: 'lk-categories', alt: 'LK Bakery admin screen for adding main and sub categories', title: 'Categories', text: 'The bakery sorts its own menu. Items sit in a main category, such as Food, and a sub category, such as Cookies.', points: ['Add, rename or remove a category', 'The customer menu follows the same order'] },
+      { file: 'lk-dashboard', alt: 'LK Bakery dashboard with totals, popular items and quick actions', title: 'Dashboard', text: 'The first page after an admin signs in, with the everyday jobs one click away.', points: ['Quick actions for items, categories and users', 'Popular items shown with their photos'] },
     ],
   },
 ];

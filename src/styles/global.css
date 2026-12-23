@@ -204,7 +204,6 @@ p { text-wrap: pretty; }
 .piece-shot img { width: 100%; box-shadow: var(--shadow); rotate: var(--tilt, -1.4deg); transition: rotate .6s var(--out), scale .6s var(--out); }
 .piece:nth-child(even) { --tilt: 1.5deg; --tape: var(--rose); }
 .piece:hover .piece-shot img { rotate: 0deg; scale: 1.025; }
-.piece-osmosis .piece-shot img { aspect-ratio: 1.15; object-fit: cover; object-position: left top; }
 .piece-offcourse .piece-shot { overflow: clip; overflow-clip-margin: 1rem; padding-bottom: 0; }
 .piece-offcourse .piece-shot img { width: 62%; aspect-ratio: .68; object-fit: cover; object-position: top; border-radius: 14px 14px 0 0; }
 .piece-lk-bakery .piece-shot { padding-block: clamp(2rem, 5vw, 4.5rem); }
@@ -474,14 +473,15 @@ main { overflow-x: clip; }
     .pin .slip-paper.slip { --x: -3rem; --r: -12deg; animation-range: entry 0% cover 28%; }
     .pin .slip-read.slip { --x: 5rem; --r: 10deg; animation-range: entry 50% cover 38%; }
     .pin .slip-label.slip { --x: 5rem; --r: 16deg; animation-range: cover 16% cover 46%; }
-    @keyframes hand-out { from { opacity: 0; transform: translate(var(--x), 9rem) rotate(var(--r)); } 45% { opacity: 1; } }
+    @media (max-width: 700px) { .pin .slip.slip { --x: 0rem; --r: -5deg; } }
+    @keyframes hand-out { from { opacity: 0; transform: translate(var(--x), -6rem) rotate(var(--r)); } 45% { opacity: 1; } }
     @media (min-width: 1101px) and (min-height: 640px) {
       .pin { height: 200vh; view-timeline: --deal block; --dealt: --deal; }
       .pin .feature { position: sticky; top: max(5rem, calc(50svh - 16rem)); }
       .pin .slip.slip { animation-timeline: var(--dealt); }
       .pin .slip-paper.slip { --x: -5rem; --r: -12deg; animation-range: entry 55% entry 100%; }
-      .pin .slip-read.slip { --x: 14rem; --r: 10deg; animation-range: contain 12% contain 42%; }
-      .pin .slip-label.slip { --x: 12rem; --r: 16deg; animation-range: contain 50% contain 80%; }
+      .pin .slip-read.slip { --x: 3rem; --r: 10deg; animation-range: contain 4% contain 30%; }
+      .pin .slip-label.slip { --x: 1rem; --r: 12deg; animation-range: contain 32% contain 60%; }
     }
     @keyframes progress { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
     @keyframes drift { to { transform: translateY(14%) scale(1.12); } }

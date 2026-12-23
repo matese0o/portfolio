@@ -8,3 +8,10 @@ const { items, base, current, label } = Astro.props;
   <a class="rail-back" href={`${base}/`}>All {label.toLowerCase()}</a>
   <ul>{items.map((i) => <li><a class={`sw-${i.swatch}`} href={`${base}/${i.slug}/`} aria-current={i.slug === current ? 'page' : undefined}><Stitch name={i.motif} solid /><span>{i.short}</span></a></li>)}</ul>
 </nav>
+<script>
+  // On narrow screens the strip starts at the page you are on.
+  document.querySelectorAll<HTMLElement>('.rail ul').forEach((ul) => {
+    const here = ul.querySelector<HTMLElement>('[aria-current]');
+    if (here) ul.scrollLeft += here.getBoundingClientRect().left - ul.getBoundingClientRect().left - (ul.clientWidth - here.offsetWidth) / 2;
+  });
+</script>
