@@ -271,19 +271,17 @@ dt { font: 1.5rem/1.2 var(--serif); margin-bottom: .2rem; }
 .cert-badge { justify-self: center; background: var(--card); padding: clamp(1.25rem, 3vw, 2.5rem); outline: 2px dashed var(--t1, var(--plum)); outline-offset: .8rem; margin: .8rem; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.25rem clamp(1.5rem, 3vw, 3rem); padding: 1.5rem var(--gut); border-bottom: 1.5px dashed rgb(67 32 60 / .5); }
 /* Project links: large targets, strong contrast, status in words */
-@media (min-width: 861px) { .facts:has(.fact-links) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.fact-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: stretch; }
-.fact-links dt { flex-basis: 100%; margin: 0; }
-.fact-links dd { display: grid; margin: 0; }
+.visits { display: flex; flex-wrap: wrap; gap: .75rem 1rem; }
 .visit { display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: .7rem 1.25rem; background: var(--card); color: var(--plum); border: 2px solid var(--plum); text-decoration: none; line-height: 1.25; }
 .visit strong { display: block; font-size: 1.15rem; font-weight: 600; }
 .visit-note { display: block; margin-top: .15rem; font-size: 1rem; }
 .visit-live { background: var(--plum); color: #fff; }
+.visit-live { outline: 2px dashed rgb(255 255 255 / .75); outline-offset: -7px; padding-inline: 1.5rem; }
 .visit .icon { flex: none; width: 1.6rem; height: 1.6rem; margin: 0; fill: currentColor; stroke: none; }
 .visit > svg:last-of-type:not(.icon) { flex: none; width: 1rem; height: 1rem; margin: 0 0 0 .25rem; }
 .visit:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .visit:focus-visible { outline: 3px solid #b8567c; outline-offset: 3px; }
-@media (max-width: 600px) { .fact-links dd { flex: 1 1 100%; } .visit > strong, .visit > span:not(.sr) { flex: 1; } }
+@media (max-width: 600px) { .visit { flex: 1 1 100%; } .visit > strong, .visit > span:not(.sr) { flex: 1; } }
 .facts-3 { grid-template-columns: repeat(3, 1fr); }
 .case-lead { padding: clamp(2.5rem, 5vw, 4.5rem) var(--gut) 0; max-width: 82rem; margin: auto; }
 .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2.6vw, 2.25rem); align-items: start; }
